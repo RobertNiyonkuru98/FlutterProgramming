@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CampusCare — palette options</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px;background:#eef1f3;
+       font-family:"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:#101820}
+  h1{font-size:19px;margin:0 0 4px;letter-spacing:-.2px}
+  .sub{font-size:12.5px;color:#5d6a72;margin:0 0 22px}
+  .row{display:flex;gap:22px;flex-wrap:wrap}
+  .col{width:352px}
+  .name{font-size:13px;font-weight:700;margin:0 0 8px}
+  .name span{font-weight:500;color:#6b7780}
+  .phone{border-radius:22px;overflow:hidden;border:1px solid #d8dee2;
+         box-shadow:0 4px 14px rgba(16,24,32,.07)}
+  .appbar{padding:12px 16px;font-size:13px;font-weight:600}
+  .body{padding:14px 16px 18px}
+  .hero{border-radius:16px;padding:14px;color:#fff}
+  .hero .h{font-size:15px;font-weight:700;line-height:1.25}
+  .hero .p{font-size:11px;opacity:.85;margin-top:3px}
+  .btn{display:inline-block;margin-top:10px;background:#fff;border-radius:999px;
+       padding:7px 13px;font-size:11px;font-weight:700}
+  .label{font-size:10px;font-weight:700;letter-spacing:.6px;color:#7a868e;
+         margin:16px 0 7px;text-transform:uppercase}
+  .card{background:#fff;border-radius:14px;padding:11px;border:1px solid}
+  .row2{display:flex;align-items:center;gap:8px}
+  .thumb{width:36px;height:36px;border-radius:9px;flex:0 0 36px}
+  .t{font-size:12px;font-weight:600}
+  .m{font-size:10.5px;color:#7a868e}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:600;
+        display:inline-flex;align-items:center;gap:5px}
+  .dot{width:5px;height:5px;border-radius:50%}
+  .cats{display:flex;gap:7px}
+  .cat{flex:1;border-radius:11px;padding:8px 2px;text-align:center;font-size:9px;font-weight:600}
+  .cat svg{display:block;margin:0 auto 3px}
+</style>
+</head><body>
+
+<h1>CampusCare — three non-purple palettes</h1>
+<p class="sub">Same components, same status colours in spirit, three brand directions. Pick one and I'll apply it (one file).</p>
+
+<div class="row" id="row"></div>
+
+<script>
+const P = [
+  { key:'A', name:'Petrol & Terracotta', note:'default',
+    primary:'#2A5C6B', dark:'#1B3F4A', accent:'#C75B39',
+    bg:'#F5F7F8', border:'#E2E8EA',
+    s:{ sub:['#A9701A','#FCF1DC'], prog:['#2A4BC4','#E6ECFD'], done:['#0F7A3D','#E4F5EA'] },
+    c:{ fac:['#2A5C6B','#E4EEF1'], wat:['#0E6E8C','#E1F1F6'], ele:['#A9701A','#FCF1DC'],
+        saf:['#B3392E','#FBE8E5'], san:['#2C7A6F','#E1F2EF'] } },
+  { key:'B', name:'Graphite & Vermilion', note:'boldest',
+    primary:'#232A33', dark:'#12171D', accent:'#D9541F',
+    bg:'#F5F6F7', border:'#E3E6E9',
+    s:{ sub:['#9A6A10','#FBF0DA'], prog:['#2A4BC4','#E6ECFD'], done:['#157A45','#E5F5EB'] },
+    c:{ fac:['#232A33','#E7EAED'], wat:['#0E6E8C','#E1F1F6'], ele:['#9A6A10','#FBF0DA'],
+        saf:['#B3392E','#FBE8E5'], san:['#2C7A6F','#E1F2EF'] } },
+  { key:'C', name:'Slate & Saffron', note:'safest',
+    primary:'#33415C', dark:'#222C40', accent:'#D89A2B',
+    bg:'#F6F7F9', border:'#E1E5EB',
+    s:{ sub:['#9A6A10','#FBF0DA'], prog:['#2E4EA8','#E7ECF9'], done:['#157A45','#E5F5EB'] },
+    c:{ fac:['#33415C','#E6EAF2'], wat:['#0E6E8C','#E1F1F6'], ele:['#9A6A10','#FBF0DA'],
+        saf:['#B3392E','#FBE8E5'], san:['#2C7A6F','#E1F2EF'] } }
+];
+const icon = d => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${d}" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>`;
+const chip = (fg,bg,t) => `<span class="chip" style="background:${bg};color:${fg}"><span class="dot" style="background:${fg}"></span>${t}</span>`;
+
+document.getElementById('row').innerHTML = P.map(p => `
+<div class="col">
+  <p class="name">${p.key}. ${p.name} <span>· ${p.note}</span></p>
+  <div class="phone" style="background:${p.bg}">
+    <div class="appbar" style="background:${p.bg};color:${p.primary};border-bottom:1px solid ${p.border}">
+      Incident Details
+    </div>
+    <div class="body">
+      <div class="hero" style="background:linear-gradient(135deg,${p.primary},${p.dark})">
+        <div class="h">See an issue on campus?</div>
+        <div class="p">Report it and help improve our environment.</div>
+        <div class="btn" style="color:${p.primary}">Report an Issue</div>
+      </div>
+
+      <div class="label">Status chips</div>
+      <div class="chips">
+        ${chip(p.s.sub[0],p.s.sub[1],'Submitted')}
+        ${chip(p.s.prog[0],p.s.prog[1],'In Progress')}
+        ${chip(p.s.done[0],p.s.done[1],'Resolved')}
+      </div>
+
+      <div class="label">Category tiles</div>
+      <div class="cats">
+        <div class="cat" style="background:${p.c.fac[1]};color:${p.c.fac[0]}">${icon(p.c.fac[0])}Facilities</div>
+        <div class="cat" style="background:${p.c.wat[1]};color:${p.c.wat[0]}">${icon(p.c.wat[0])}Water</div>
+        <div class="cat" style="background:${p.c.ele[1]};color:${p.c.ele[0]}">${icon(p.c.ele[0])}Power</div>
+        <div class="cat" style="background:${p.c.saf[1]};color:${p.c.saf[0]}">${icon(p.c.saf[0])}Safety</div>
+        <div class="cat" style="background:${p.c.san[1]};color:${p.c.san[0]}">${icon(p.c.san[0])}Waste</div>
+      </div>
+
+      <div class="label">List item</div>
+      <div class="card" style="border-color:${p.border}">
+        <div class="row2">
+          <div class="thumb" style="background:${p.c.wat[1]}"></div>
+          <div style="flex:1">
+            <div class="t">Water shortage in Block B</div>
+            <div class="m">Block B · Room 204</div>
+          </div>
+          ${chip(p.s.prog[0],p.s.prog[1],'In Progress')}
+        </div>
+      </div>
+
+      <div class="label">Row with accent</div>
+      <div style="display:flex;gap:7px;align-items:center">
+        <div style="width:6px;height:34px;border-radius:4px;background:${p.accent}"></div>
+        <div style="font-size:11px;color:${p.primary};font-weight:600">Accent used for FAB + active nav</div>
+      </div>
+    </div>
+  </div>
+</div>`).join('');
+</script>
+</body></html>

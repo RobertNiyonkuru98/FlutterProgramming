@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Incident Reporting — Stitch Prompt Pack</title>
+<style>
+:root{
+  --ink:#0E1A1F; --muted:#6B7C84; --line:#DDE6E9; --soft:#F5F7F8;
+  --brand:#2A5C6B; --brand-soft:#E4EEF1; --accent:#C75B39; --accent-soft:#FBE9E2;
+  --green:#0F7A3D; --green-soft:#E4F5EA; --red:#B3392E; --red-soft:#FBE8E5;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.66; max-width:940px; margin:0 auto;
+  padding:56px 44px 100px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.1em; line-height:1.18; margin:0 0 .1em; letter-spacing:-.025em; color:var(--brand)}
+h1+h2{border:0; margin-top:.35em; color:var(--muted); font-weight:600; font-size:1.02em; padding:0}
+h1+h2+h3{border:0;margin-top:.7em}
+h2{font-size:1.38em; margin:2.4em 0 .7em; padding-top:.6em;
+   border-top:2px solid var(--line); letter-spacing:-.012em; color:var(--brand)}
+h3{font-size:1.1em; margin:1.9em 0 .5em; color:#16323A}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--brand); word-break:break-word}
+strong{color:#0d0b17}
+hr{border:0;border-top:1px solid var(--line);margin:2.3em 0}
+hr+h2{border-top:0; margin-top:1.3em}
+ul,ol{margin:.6em 0 .9em; padding-left:1.35em}
+li{margin:.32em 0}
+table{border-collapse:collapse; width:100%; margin:1.15em 0 1.6em; font-size:.91em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.94em; color:#16323A}
+tbody tr:nth-child(even){background:#fbfaff}
+blockquote{margin:1.4em 0; padding:14px 20px; border-left:4px solid var(--brand);
+  background:var(--brand-soft); border-radius:0 8px 8px 0}
+blockquote p{margin:.35em 0}
+code{background:#E9F0F2; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace; color:#16323A}
+pre{background:#12252B; border:0; border-left:4px solid var(--accent); border-radius:8px;
+  padding:16px 18px; overflow-x:auto; margin:1.1em 0}
+pre code{background:none; padding:0; font-size:.845em; line-height:1.6; color:#E7EFF2}
+.meta{background:var(--brand-soft); border:1px solid #CFDDE2; border-left:4px solid var(--brand);
+  border-radius:0 8px 8px 0; padding:14px 18px; margin:1.4em 0 1.8em; font-size:.93em; color:#16323A}
+.footer{margin-top:3em; padding-top:1em; border-top:1px solid var(--line);
+  color:var(--muted); font-size:.85em; text-align:center}
+@page{size:A4; margin:15mm 13mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.2pt; line-height:1.48}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  pre{background:#f6f4fe; border-left:4px solid var(--accent)}
+  pre code{color:#1b1740}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>Campus Incident Reporting — Stitch Prompt Pack</h1>
+<h3>7 screens, copy-paste ready</h3>
+<div class="meta">
+<b>Tool:</b> Google Stitch (stitch.withgoogle.com) · <b>Device:</b> Mobile · <b>Output:</b> 7 screens → Figma → Flutter<br>
+<b>Rule that saves you hours:</b> one screen per prompt, and repeat the style block each time. Stitch does not reliably carry style across separate generations.
+</div>
+
+<hr />
+<h2>1. Design system</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td><code>#6C4CF1</code></td>
+<td>buttons, active nav, selected chips, FAB</td>
+</tr>
+<tr>
+<td>Primary dark</td>
+<td><code>#4B2FD1</code></td>
+<td>pressed states, hero gradient end</td>
+</tr>
+<tr>
+<td>Background</td>
+<td><code>#F8F7FC</code></td>
+<td>screen background</td>
+</tr>
+<tr>
+<td>Surface</td>
+<td><code>#FFFFFF</code></td>
+<td>cards</td>
+</tr>
+<tr>
+<td>Border</td>
+<td><code>#E9E6F5</code></td>
+<td>1px card and input borders</td>
+</tr>
+<tr>
+<td>Ink</td>
+<td><code>#161325</code></td>
+<td>primary text</td>
+</tr>
+<tr>
+<td>Muted</td>
+<td><code>#7A7791</code></td>
+<td>secondary text</td>
+</tr>
+<tr>
+<td><strong>Submitted</strong></td>
+<td><code>#F5A623</code> on <code>#FFF4E0</code></td>
+<td>status chip</td>
+</tr>
+<tr>
+<td><strong>In Progress</strong></td>
+<td><code>#4C6FFF</code> on <code>#E8EEFF</code></td>
+<td>status chip</td>
+</tr>
+<tr>
+<td><strong>Resolved</strong></td>
+<td><code>#12A150</code> on <code>#E6F6EC</code></td>
+<td>status chip</td>
+</tr>
+<tr>
+<td>Facilities</td>
+<td><code>#6C4CF1</code> on <code>#EFEBFE</code></td>
+<td>category tile</td>
+</tr>
+<tr>
+<td>Water</td>
+<td><code>#0EA5E9</code> on <code>#E0F2FE</code></td>
+<td>category tile</td>
+</tr>
+<tr>
+<td>Electricity</td>
+<td><code>#F59E0B</code> on <code>#FEF3C7</code></td>
+<td>category tile</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td><code>#EF4444</code> on <code>#FEE2E2</code></td>
+<td>category tile</td>
+</tr>
+<tr>
+<td>Sanitation</td>
+<td><code>#14B8A6</code> on <code>#CCFBF1</code></td>
+<td>category tile</td>
+</tr>
+<tr>
+<td>Font</td>
+<td><strong>Inter</strong></td>
+<td>headings 20–24 semibold, body 14, captions 12</td>
+</tr>
+<tr>
+<td>Radii</td>
+<td>hero 24 · cards 16 · chips 999 · inputs 14</td>
+<td></td>
+</tr>
+<tr>
+<td>Icons</td>
+<td>rounded outlined Material Symbols</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Design note for the report:</strong> the five category colours are deliberately distinct from the three status colours, so "Electricity (amber category)" can never be confused with "Submitted (amber status)". That is a real UI/UX decision you can defend on camera.</p>
+</blockquote>
+<hr />
+<h2>2. PROMPT 0 — run first (generates Home, sets the language)</h2>
+<pre><code>Design a mobile app UI for a university campus incident reporting app called &quot;CampusCare&quot;.
+
+PLATFORM: mobile app screen, 390 x 844, Material 3, 8pt spacing grid, 20px screen margins.
+
+STYLE: friendly, modern, trustworthy. Soft lavender background #F8F7FC, white cards with 16px corner radius, 1px #E9E6F5 border, very soft shadow, 16px internal padding. Primary violet #6C4CF1, gradient to #4B2FD1. Text #161325, secondary text #7A7791. Font Inter: headings 22px semibold, body 14px, captions 12px.
+
+SIGNATURE COMPONENTS:
+- Status chip: fully rounded pill, soft tinted background, 6px dot before the label, 12px medium text.
+  Submitted = amber text #F5A623 on #FFF4E0. In Progress = blue text #4C6FFF on #E8EEFF. Resolved = green text #12A150 on #E6F6EC.
+- Category tile: rounded 16px square with a soft tinted background and a centred outlined icon, label underneath in 11px.
+- Circular avatar with initials on a violet tinted background.
+- Bottom navigation: 4 items - Home, Reports, a raised circular violet &quot;+&quot; Report button in the centre, Profile. The centre button is larger and lifted above the bar.
+
+SCREEN: Home.
+- Top row: two-line greeting &quot;Hello, Amina&quot; in 24px semibold with a small waving-hand emoji, and beneath it &quot;Keep our campus safe.&quot; in 13px muted. On the right, a bell icon with a small red dot, and a circular user avatar.
+- Hero card: a rounded 24px card with a violet-to-purple gradient, 16px padding, containing the headline &quot;See an issue on campus?&quot; in 20px bold white, the subtext &quot;Report it and help improve our learning environment.&quot; in 12px white at 85% opacity, and a white pill button &quot;Report an Issue&quot; with a small violet plus icon and a chevron on the right. Include a subtle illustration of a campus building in the corner.
+- Section header row: &quot;Report Summary&quot; in 16px semibold on the left, &quot;See all&quot; as a small violet text link on the right.
+- A row of four small stat cards: My Reports 12 (violet), In Progress 5 (blue), Resolved 4 (green), Submitted 3 (amber). Each card has a tinted icon circle at the top, a large bold number, and a small label underneath.
+- Section header row: &quot;Recent Reports&quot; with &quot;See all&quot;.
+- A vertical list of three report rows. Each row: a small 56x56 rounded thumbnail image on the left, the report title in 14px semibold, a muted location line with a small pin icon, a muted relative time &quot;2 hours ago&quot;, and a status chip on the right with a chevron. Rows: &quot;Water shortage&quot; / Student Residence / 2 hours ago / Submitted. &quot;Broken classroom projector&quot; / Block B / 1 day ago / In Progress. &quot;Overflowing bin&quot; / Cafeteria / 3 days ago / Resolved.
+- Bottom navigation as described, with Home active in violet.
+</code></pre>
+<hr />
+<h2>3. PROMPT 1 — Report an Incident</h2>
+<pre><code>Mobile app screen, same CampusCare style: background #F8F7FC, white cards 16px radius with 1px #E9E6F5 borders, primary violet #6C4CF1, Inter font, 20px margins.
+
+SCREEN: Report an Incident.
+- App bar: back chevron on the left, title &quot;Report an Incident&quot; in 18px semibold, no other actions.
+- Section label &quot;Select a category&quot; in 13px semibold.
+- A grid of five category tiles, 3 per row then 2, each 96px tall: rounded 16px tile with a soft tinted background and a centred outlined icon, and the label beneath. &quot;Facilities&quot; (violet), &quot;Water&quot; (blue), &quot;Electricity&quot; (amber), &quot;Safety&quot; (red), &quot;Sanitation&quot; (teal). The &quot;Facilities&quot; tile is selected: solid violet background, white icon and white label, with a small check badge in the corner.
+- Field &quot;Title&quot; with a 13px semibold label above a rounded 14px outlined input, single line, hint &quot;Briefly describe the issue...&quot;.
+- Field &quot;Description&quot; with a label above a rounded 14px outlined multiline textarea, 4 lines, hint &quot;Provide more details about the issue... e.g. what happened, when, impact, etc.&quot;.
+- Field &quot;Location&quot; with a label above a rounded dropdown field showing a pin icon and &quot;Block B - Room 204&quot; and a chevron.
+- Field &quot;Add a photo (optional)&quot; with a label above a dashed 1px rounded 16px upload area, 90px tall, light lavender fill, containing a centred outlined camera icon and the text &quot;Tap to add photos&quot; in 12px muted, plus a small &quot;up to 3&quot; caption.
+- A second variant beneath: the same photo area after selection, showing two 64x64 rounded thumbnail images with small round red &quot;x&quot; remove buttons in their corners, and a third dashed &quot;+&quot; add tile.
+- Sticky bottom: full-width violet button &quot;Submit Report&quot; with 14px radius.
+</code></pre>
+<hr />
+<h2>4. PROMPT 2 — Incident Details (use Experimental mode)</h2>
+<pre><code>Mobile app screen, same CampusCare style: background #F8F7FC, white cards 16px radius with 1px #E9E6F5 borders, primary violet #6C4CF1, Inter font, 20px margins.
+
+SCREEN: Incident Details.
+- App bar: back chevron left, title &quot;Incident Details&quot;, a three-dot overflow menu right.
+- A hero image at the top: a full-width rounded 20px photo of a rusty tap with no water, 180px tall, with a small violet category pill &quot;Water&quot; overlaid in the top-left corner.
+- Below the image: the title &quot;Water shortage&quot; in 20px bold, and on the same line to the right a status chip &quot;In Progress&quot; (blue pill).
+- A metadata card with rows separated by hairlines: a pin icon and &quot;Student Residence&quot;, a calendar icon and &quot;Submitted on Oct 15, 2026 at 12:24 AM&quot;, a person icon and &quot;Reported by Amina Hassan&quot;.
+- Card &quot;Status Timeline&quot;: a horizontal three-step progress tracker. Three circles connected by a line - step 1 &quot;Submitted&quot; (completed, filled violet, with a check), step 2 &quot;In Progress&quot; (current, filled violet with a ring, label in violet semibold), step 3 &quot;Resolved&quot; (upcoming, grey outline). Under each step a small muted timestamp: &quot;Oct 15, 12:24 AM&quot;, &quot;Oct 15, 2:30 PM&quot;, and a dash for the pending one. The connecting line is violet up to the current step and grey after it.
+- Card &quot;Description&quot; with an 14px body paragraph: &quot;There has been no water supply in the student residence since this morning. This is affecting many students on the 2nd floor. Kindly check and fix the issue.&quot;
+- Card &quot;Attached Photo&quot; with one rounded 12px image, 160px tall.
+- A second variant of this screen showing the STAFF view: an extra card at the bottom titled &quot;Update Status&quot; with three selectable pill buttons - Submitted, In Progress (selected), Resolved - a rounded multiline input labelled &quot;Staff note&quot;, and a full-width violet button &quot;Update Report&quot;. Show this variant without the staff card, and one with it, so we can compare student versus staff.
+</code></pre>
+<hr />
+<h2>5. PROMPT 3 — My Reports / Browse</h2>
+<pre><code>Mobile app screen, same CampusCare style: background #F8F7FC, white cards 16px radius with 1px #E9E6F5 borders, primary violet #6C4CF1, Inter font, 20px margins.
+
+SCREEN: My Reports.
+- Top header block: a circular avatar on the left with initials &quot;AH&quot; on a violet tint, the name &quot;Amina Hassan&quot; in 18px semibold, beneath it &quot;Computer Science - Kigali, Rwanda&quot; in 12px muted, and on the right a small violet-tinted pill badge reading &quot;Student&quot; in 11px semibold. A settings gear icon sits at the far right.
+- A white card with four evenly spaced columns separated by thin dividers: &quot;12 Total Reports&quot;, &quot;3 Submitted&quot;, &quot;5 In Progress&quot;, &quot;4 Resolved&quot;. Each column has a large bold number on top and a small muted label beneath; the numbers are tinted amber, blue and green respectively for the last three.
+- A horizontally scrollable row of filter chips: &quot;All&quot; (selected, violet filled, white text), &quot;Submitted&quot; (amber tint), &quot;In Progress&quot; (blue tint), &quot;Resolved&quot; (green tint). Unselected chips have a white background and 1px border.
+- A search field below the chips: rounded, white, 1px border, search icon on the left, hint &quot;Search reports or locations...&quot;.
+- A vertical list of four report cards. Each card: a 60x60 rounded thumbnail on the left, the title in 14px semibold, a muted location line with a pin icon, a muted date line with a calendar icon, a status chip on the right, and a chevron.
+  Rows: &quot;Water shortage&quot; / Student Residence / Oct 15 / Submitted. &quot;Broken classroom projector&quot; / Block B / Oct 14 / In Progress. &quot;Overflowing bin&quot; / Cafeteria / Oct 12 / Resolved. &quot;Flickering corridor lights&quot; / Hostel C / Oct 11 / Resolved.
+- Also show a second variant: the EMPTY STATE - a soft lavender circle with an outlined document icon, heading &quot;No reports yet&quot; in 16px semibold, muted subtext &quot;Reports you submit will appear here.&quot;, and a violet filled button &quot;Report an Issue&quot;.
+- Bottom navigation with the Reports tab active, and the raised centre &quot;+&quot; button.
+</code></pre>
+<hr />
+<h2>6. PROMPT 4 — Login / Register</h2>
+<pre><code>Mobile app screen, same CampusCare style: background #F8F7FC, primary violet #6C4CF1, Inter font, 20px margins.
+
+SCREEN: Login.
+- A generous top area: a rounded 24px violet gradient square 72x72 containing a white shield-and-alert glyph, centred. Beneath it the app name &quot;CampusCare&quot; in 26px bold #161325, and the tagline &quot;Report it. Track it. Fix it.&quot; in 13px muted.
+- A white card with 20px radius, 20px padding, containing:
+  - Heading &quot;Welcome back&quot; 20px semibold, subtext &quot;Sign in to continue&quot; 13px muted.
+  - Field &quot;Email&quot; with a rounded 14px outlined input, envelope icon on the left, hint &quot;you@campus.edu&quot;.
+  - Field &quot;Password&quot; with a rounded 14px outlined input, lock icon on the left, an eye toggle on the right, hint dots.
+  - Show a validation error variant on the password field: red 1px outline, red helper text &quot;Password must be at least 8 characters&quot; with a small red alert icon.
+  - A right-aligned small violet text link &quot;Forgot password?&quot;.
+  - Full-width violet button &quot;Sign In&quot; with 14px radius and a subtle shadow.
+  - A centred muted line &quot;Don't have an account?  Register&quot; with &quot;Register&quot; in violet semibold.
+- A thin divider with the centred muted label &quot;or&quot;.
+- A white outlined button with a small Google &quot;G&quot; logo and the text &quot;Continue with Google&quot;.
+- Also show a SECOND variant screen: Register, with fields Full Name, Student ID, Email, Password, Confirm Password, a small checkbox &quot;I agree to the campus reporting guidelines&quot;, and a violet &quot;Create Account&quot; button. Show the Confirm Password field in its error state with helper text &quot;Passwords do not match&quot;.
+</code></pre>
+<hr />
+<h2>7. PROMPT 5 — Profile</h2>
+<pre><code>Mobile app screen, same CampusCare style: background #F8F7FC, white cards 16px radius with 1px #E9E6F5 borders, primary violet #6C4CF1, Inter font, 20px margins.
+
+SCREEN: Profile.
+- App bar: back chevron left, title &quot;Profile&quot;, a small &quot;Edit&quot; violet text button on the right.
+- Centred header: a large 92px circular avatar with the initials &quot;AH&quot; in white on a violet gradient, a small camera badge on its bottom-right corner, the name &quot;Amina Hassan&quot; in 20px bold beneath it, the email &quot;amina@campus.edu&quot; in 12px muted, and a violet-tinted pill badge reading &quot;Student&quot; with a small shield icon.
+- A white card with three evenly spaced stat columns separated by vertical dividers: &quot;12 Reports&quot;, &quot;4 Resolved&quot;, &quot;5 In Progress&quot;. Large bold number, small muted label.
+- A settings list card with outlined icons on the left, a label, and a chevron on the right, separated by hairlines:
+  &quot;My Reports&quot; (document icon), &quot;Notification Settings&quot; (bell icon), &quot;Help &amp; Support&quot; (question icon), &quot;Privacy Policy&quot; (shield icon), &quot;About CampusCare&quot; (info icon).
+- A second variant of this screen showing the STAFF profile: the role badge reads &quot;Staff Member&quot; in blue instead of violet, an extra row &quot;Department - Facilities&quot; appears under the name, and the settings list gains a row &quot;Staff Queue&quot; with a small blue count badge showing &quot;8&quot;.
+- At the very bottom, on its own: a sign-out row with a logout icon and the text &quot;Sign Out&quot; in red #EF4444, no chevron.
+</code></pre>
+<hr />
+<h2>8. PROMPT 6 — Staff Queue (staff-only screen)</h2>
+<pre><code>Mobile app screen, same CampusCare style: background #F8F7FC, white cards 16px radius with 1px #E9E6F5 borders, primary violet #6C4CF1, Inter font, 20px margins.
+
+SCREEN: Staff Queue.
+- App bar: a small blue &quot;STAFF&quot; pill badge on the left instead of a menu icon, title &quot;Incident Queue&quot; in 18px semibold, a filter icon with a count badge on the right.
+- Summary strip of three rounded stat chips in a row: &quot;8 Open&quot; (amber tint), &quot;3 Urgent&quot; (red tint), &quot;12 Resolved this week&quot; (green tint).
+- A row of filter chips: &quot;All&quot; (selected, violet), &quot;Submitted&quot;, &quot;In Progress&quot;, &quot;Resolved&quot;, plus a separate &quot;Urgent&quot; chip in red tint.
+- A list of four queue cards. Each card is a white 16px radius card with a 5px vertical accent bar down the LEFT edge coloured by status, containing:
+  - top row: a small category pill on the left (e.g. &quot;Water&quot; in blue tint), and on the right a status chip
+  - middle: the report title in 15px semibold
+  - a muted row with a pin icon and the location, and a clock icon and &quot;2 hours ago&quot;
+  - a muted row with a person icon &quot;Reported by Amina Hassan&quot;
+  - a bottom row with two small buttons on the right: a violet outlined button &quot;Update&quot; and a grey text button &quot;Assign&quot;
+  Rows: &quot;Water shortage&quot; / Student Residence / Submitted. &quot;Broken classroom projector&quot; / Block B / In Progress. &quot;Flickering corridor lights&quot; / Hostel C / In Progress. &quot;Overflowing bin&quot; / Cafeteria / Resolved.
+- Bottom navigation with an extra active state on a &quot;Queue&quot; item, shown in violet.
+- Add a small banner at the very top of the list, in a soft blue tint with a shield icon: &quot;Staff access - you can update report statuses.&quot; to make the role distinction visually obvious.
+</code></pre>
+<hr />
+<h2>9. Refinement prompts</h2>
+<pre><code>Make the status chips pill-shaped with a 6px solid dot before the label, and keep the background a soft tint of the text colour.
+</code></pre>
+<pre><code>The category tiles should be perfectly square with equal 12px gaps between them, not stretched.
+</code></pre>
+<pre><code>Reduce all card shadows to a very subtle elevation and keep the 1px #E9E6F5 border.
+</code></pre>
+<pre><code>Add an empty state to the reports list: soft lavender circle, outlined document icon, heading, muted subtext, violet action button.
+</code></pre>
+<pre><code>Show the loading state for the reports list as three grey skeleton cards with rounded placeholder bars.
+</code></pre>
+<pre><code>Make the bottom navigation centre &quot;+&quot; button a raised 56px circle that overlaps the bar by 12px, in violet with a white plus.
+</code></pre>
+<pre><code>Increase contrast on the secondary text: keep #7A7791 but raise the caption size to 12px and the weight to medium.
+</code></pre>
+<pre><code>Re-render the incident details screen with a very long description so I can see how the card handles overflowing text.
+</code></pre>
+<hr />
+<h2>10. Getting it into Figma</h2>
+<ol>
+<li>In Stitch, open a generated screen → <strong>Copy to Figma</strong>.</li>
+<li>Open the <strong>Figma desktop app</strong>, create <code>CampusCare UI</code>, and paste (<code>Ctrl+V</code>). It arrives as editable layers.</li>
+<li>Arrange the two flows side by side, labelled: <strong>Student</strong> (Login → Home → Report → My Reports → Details → Profile) and <strong>Staff</strong> (Staff Queue → Details + Update Status).</li>
+<li>Label each frame with its Flutter filename (e.g. <code>report_form_screen.dart</code>).</li>
+<li>Export all frames as PNG at 2x for the report screenshots.</li>
+<li>Paste the Figma link into the GitHub README.</li>
+</ol>
+<p><strong>Do not let design block code.</strong> Screens 1–4 of the build order (<code>report_form</code> etc.) need no visual sign-off. Generate the design in the background and build the vertical slice meanwhile.</p>
+<hr />
+<h2>11. Tokens → Flutter</h2>
+<pre><code class="language-dart">// lib/core/app_colors.dart
+class AppColors {
+  static const Color primary      = Color(0xFF6C4CF1);
+  static const Color primaryDark  = Color(0xFF4B2FD1);
+  static const Color background   = Color(0xFFF8F7FC);
+  static const Color surface      = Color(0xFFFFFFFF);
+  static const Color border       = Color(0xFFE9E6F5);
+  static const Color ink          = Color(0xFF161325);
+  static const Color muted        = Color(0xFF7A7791);
+
+  static const Color submittedFg  = Color(0xFFF5A623);
+  static const Color submittedBg  = Color(0xFFFFF4E0);
+  static const Color inProgressFg = Color(0xFF4C6FFF);
+  static const Color inProgressBg = Color(0xFFE8EEFF);
+  static const Color resolvedFg   = Color(0xFF12A150);
+  static const Color resolvedBg   = Color(0xFFE6F6EC);
+}
+</code></pre>
+<div class="footer">
+<b>CampusCare</b> · Stitch Prompt Pack · 02 November 2026
+</div>
+</body></html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Incident Reporting — Technical Plan</title>
+<style>
+:root{
+  --ink:#0E1A1F; --muted:#6B7C84; --line:#DDE6E9; --soft:#F5F7F8;
+  --brand:#2A5C6B; --brand-soft:#E4EEF1; --accent:#C75B39; --accent-soft:#FBE9E2;
+  --green:#0F7A3D; --green-soft:#E4F5EA; --red:#B3392E; --red-soft:#FBE8E5;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.66; max-width:940px; margin:0 auto;
+  padding:56px 44px 100px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.1em; line-height:1.18; margin:0 0 .1em; letter-spacing:-.025em; color:var(--brand)}
+h1+h2{border:0; margin-top:.35em; color:var(--muted); font-weight:600; font-size:1.02em; padding:0}
+h1+h2+h3{border:0;margin-top:.7em}
+h2{font-size:1.38em; margin:2.4em 0 .7em; padding-top:.6em;
+   border-top:2px solid var(--line); letter-spacing:-.012em; color:var(--brand)}
+h3{font-size:1.1em; margin:1.9em 0 .5em; color:#16323A}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--brand); word-break:break-word}
+strong{color:#0d0b17}
+hr{border:0;border-top:1px solid var(--line);margin:2.3em 0}
+hr+h2{border-top:0; margin-top:1.3em}
+ul,ol{margin:.6em 0 .9em; padding-left:1.35em}
+li{margin:.32em 0}
+table{border-collapse:collapse; width:100%; margin:1.15em 0 1.6em; font-size:.91em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.94em; color:#16323A}
+tbody tr:nth-child(even){background:#fbfaff}
+blockquote{margin:1.4em 0; padding:14px 20px; border-left:4px solid var(--brand);
+  background:var(--brand-soft); border-radius:0 8px 8px 0}
+blockquote p{margin:.35em 0}
+code{background:#E9F0F2; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace; color:#16323A}
+pre{background:#12252B; border:0; border-left:4px solid var(--accent); border-radius:8px;
+  padding:16px 18px; overflow-x:auto; margin:1.1em 0}
+pre code{background:none; padding:0; font-size:.845em; line-height:1.6; color:#E7EFF2}
+.meta{background:var(--brand-soft); border:1px solid #CFDDE2; border-left:4px solid var(--brand);
+  border-radius:0 8px 8px 0; padding:14px 18px; margin:1.4em 0 1.8em; font-size:.93em; color:#16323A}
+.footer{margin-top:3em; padding-top:1em; border-top:1px solid var(--line);
+  color:var(--muted); font-size:.85em; text-align:center}
+@page{size:A4; margin:15mm 13mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.2pt; line-height:1.48}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  pre{background:#f6f4fe; border-left:4px solid var(--accent)}
+  pre code{color:#1b1740}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>Campus Incident Reporting — Technical Plan</h1>
+<h3>Individual Assignment 2 · Robert Tony MITALI Niyonkuru</h3>
+<div class="meta">
+<b>Stack:</b> Flutter + Firebase Auth + Cloud Firestore + Firebase Storage · <b>State:</b> Cubit (flutter_bloc)<br>
+<b>Target:</b> 7 screens · Android/iOS emulator or device only — <b>a browser-only run is not graded</b><br>
+<b>Deliverables:</b> GitHub repo + 7–10 min demo video + technical report PDF (APA/IEEE). File naming <code>StudentName_Assignment2</code>.<br>
+<b>Planning started:</b> Monday 02 November 2026, 21:30
+</div>
+
+<hr />
+<h2>1. What is actually being graded</h2>
+<p>The app is necessary but not sufficient. Four things each carry marks, and three of them are pass/fail gates.</p>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Gate?</th>
+<th>Marks hinge on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firebase Auth + Firestore + Storage</strong></td>
+<td><strong>Hard gate</strong> — mandatory</td>
+<td>All three services genuinely in use, not stubbed</td>
+</tr>
+<tr>
+<td><strong>State management</strong></td>
+<td><strong>Hard gate</strong></td>
+<td><code>setState()</code> alone is explicitly insufficient → Cubit</td>
+</tr>
+<tr>
+<td><strong>Access control</strong></td>
+<td><strong>Hard gate</strong></td>
+<td>Only staff can update status or reach staff screens — enforced, not just hidden</td>
+</tr>
+<tr>
+<td><strong>Runs on emulator/device</strong></td>
+<td><strong>Hard gate</strong></td>
+<td>Browser-only = not graded</td>
+</tr>
+<tr>
+<td><strong>GitHub repo</strong></td>
+<td>Pass/fail</td>
+<td>Missing = not graded</td>
+</tr>
+<tr>
+<td><strong>Demo video 7–10 min</strong></td>
+<td>Pass/fail</td>
+<td>Auth, submit, browse + filter, staff status update</td>
+</tr>
+<tr>
+<td><strong>Technical report PDF</strong></td>
+<td>Pass/fail</td>
+<td>Google Doc link instead of PDF = <strong>not graded</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The report must cover, explicitly:</strong> application architecture · Firebase data structure · state management approach · user roles and access control · UI/UX decisions · testing strategy · challenges encountered · lessons learned. Plus architecture diagrams, workflow screenshots, and justifications of major technical decisions.</p>
+<hr />
+<h2>2. Scope — 7 screens</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screen</th>
+<th>Who</th>
+<th>Why it earns marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Login / Register</strong></td>
+<td>All</td>
+<td>Auth integration, form validation, error handling</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Home / Dashboard</strong></td>
+<td>Student</td>
+<td>Hero CTA, summary counts, recent reports — UI/UX decisions</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Report an Incident</strong></td>
+<td>Student</td>
+<td>Category grid, validation, <strong>photo upload to Storage</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Browse / My Reports</strong></td>
+<td>Student</td>
+<td>Search, status filter chips, list rendering</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Incident Details</strong></td>
+<td>All</td>
+<td><strong>Status timeline</strong>, photo, metadata</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Staff Queue</strong></td>
+<td><strong>Staff only</strong></td>
+<td>The access-control proof: only staff see or use it</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Profile</strong></td>
+<td>All</td>
+<td>Role badge, account info, sign out</td>
+</tr>
+</tbody>
+</table>
+<p>A staff account also reaches a <strong>status update sheet</strong> from screen 5 or 6 — that is the workflow the video must show.</p>
+<hr />
+<h2>3. Architecture — three layers, one direction</h2>
+<pre><code>lib/
+  core/                      theme, constants, validators, formatters
+  models/                    Report, AppUser, enums, StatusEvent
+  services/                  auth_service, report_service, storage_service
+  cubits/                    auth_cubit, report_cubit, staff_cubit
+  screens/                   the 7 screens
+  widgets/                   reusable: status_chip, category_tile, report_card, empty_state
+</code></pre>
+<p><strong>The one rule:</strong> the UI never calls Firebase directly. Screens emit events to a Cubit; the Cubit calls a service; the service is the only code that touches <code>FirebaseFirestore</code>, <code>FirebaseAuth</code> or <code>FirebaseStorage</code>.</p>
+<p>That is the whole architecture answer, and it is what makes the app testable, explainable, and demonstrable — you can point at a Cubit and say "this is where business logic lives, and here is its unit test."</p>
+<hr />
+<h2>4. Firebase data structure</h2>
+<p>Two top-level collections. No joins, because Firestore has none — that constraint drives the design.</p>
+<pre><code>users/{uid}
+  ├─ uid            string      = auth uid (document id)
+  ├─ name           string      &quot;Amina Hassan&quot;
+  ├─ email          string
+  ├─ role           string      &quot;student&quot; | &quot;staff&quot;      ← the access-control source of truth
+  ├─ department     string?     &quot;Facilities&quot;  (staff only)
+  ├─ studentId      string?
+  └─ createdAt      timestamp
+
+reports/{reportId}
+  ├─ title          string
+  ├─ description    string
+  ├─ category       string      &quot;facilities&quot; | &quot;water&quot; | &quot;electricity&quot; | &quot;safety&quot; | &quot;sanitation&quot;
+  ├─ location       map         { label, building, room }
+  ├─ photoUrls      array&lt;string&gt;   Storage download URLs (0..3)
+  ├─ status         string      &quot;submitted&quot; | &quot;inProgress&quot; | &quot;resolved&quot;
+  ├─ priority       string?     &quot;low&quot; | &quot;medium&quot; | &quot;high&quot;   (staff set)
+  ├─ submittedBy    map         { uid, name }              ← denormalised
+  ├─ createdAt      timestamp   FieldValue.serverTimestamp()
+  ├─ updatedAt      timestamp
+  ├─ resolvedAt     timestamp?
+  ├─ staffNotes     string?
+  └─ timeline       array&lt;map&gt;  [{ status, at, byUid, byName, note }]
+</code></pre>
+<h3>Three decisions worth defending in the report</h3>
+<p><strong>Why <code>submittedBy</code> is a map, not just a uid.</strong> Firestore has no JOIN. If <code>reports</code> held only <code>submittedByUid</code>, every list row would need a second read per report to show "Reported by Amina". Denormalising the name into the report makes the list screen one query. The trade-off — a renamed user does not update past reports — is acceptable because name changes are rare and staff-only. <em>Say this out loud in the report; it is exactly the kind of justified trade-off that earns marks.</em></p>
+<p><strong>Why <code>timeline</code> is an array of maps, not a subcollection.</strong> It is read only as part of the report detail, always in full, and never queried independently. An array is one document read instead of N. Subcollections are for data you paginate or query separately; this is not that.</p>
+<p><strong>Why <code>photoUrls</code> is an array.</strong> The brief says photographs (plural). Uploading first and storing URLs keeps the Firestore document small — Firestore documents are capped at 1 MiB, and base64 images would hit that wall immediately.</p>
+<h3>Composite indexes to create</h3>
+<p>Firestore will throw a link in the console error the first time each query runs. Create them deliberately:<br />
+- <code>reports</code>: <code>status</code> ASC, <code>createdAt</code> DESC<br />
+- <code>reports</code>: <code>category</code> ASC, <code>createdAt</code> DESC<br />
+- <code>reports</code>: <code>submittedBy.uid</code> ASC, <code>createdAt</code> DESC</p>
+<hr />
+<h2>5. Security rules — this is the access-control mark</h2>
+<p><strong>Hiding a button in Flutter is not access control.</strong> Anyone can call the Firestore API directly with the app's credentials. The rules below are enforced <em>server-side</em>, which is the only enforcement that counts. Put this file in the repo at <code>firebase/firestore.rules</code>, not only in the console — it is graded evidence.</p>
+<pre><code class="language-javascript">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Reads the caller's role from THEIR OWN user document.
+    // A student cannot fake this: the role lives in the database, not in the app.
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isStaff() {
+      return signedIn() &amp;&amp; myRole() == 'staff';
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      // A new account may ONLY create itself as a student.
+      allow create: if signedIn()
+                    &amp;&amp; request.auth.uid == uid
+                    &amp;&amp; request.resource.data.role == 'student';
+
+      // Nobody can promote themselves: the role must be unchanged.
+      allow update: if signedIn()
+                    &amp;&amp; request.auth.uid == uid
+                    &amp;&amp; request.resource.data.role == resource.data.role;
+
+      allow delete: if false;
+    }
+
+    match /reports/{reportId} {
+      allow read: if signedIn();
+
+      // You may only file a report as yourself, and only in the initial state.
+      allow create: if signedIn()
+                    &amp;&amp; request.resource.data.submittedBy.uid == request.auth.uid
+                    &amp;&amp; request.resource.data.status == 'submitted';
+
+      // Staff may update anything. A student may edit their own report's text,
+      // but must not move the status or reassign authorship.
+      allow update: if isStaff()
+                    || (signedIn()
+                        &amp;&amp; resource.data.submittedBy.uid == request.auth.uid
+                        &amp;&amp; request.resource.data.status == resource.data.status
+                        &amp;&amp; request.resource.data.submittedBy.uid == resource.data.submittedBy.uid);
+
+      allow delete: if false;
+    }
+  }
+}
+</code></pre>
+<p><strong>Three things this rule set proves — have them ready for the demo:</strong></p>
+<ol>
+<li><code>role</code> is read from the database, so a tampered client cannot claim to be staff.</li>
+<li><code>create</code> hard-codes <code>role == 'student'</code>, so sign-up cannot mint a staff account.</li>
+<li><code>update</code> pins the role to its existing value, so no user can escalate themselves later.</li>
+</ol>
+<p><strong>The live proof for the video — and a trap to avoid:</strong> the Firebase console's data editor runs with admin privileges and <strong>bypasses security rules</strong>, so editing a report's <code>status</code> there will succeed even for a student. That proves nothing.</p>
+<p>Use the <strong>Firestore → Rules → Rules Playground</strong> instead. It simulates a real client request with a chosen auth uid and reports <code>allowed</code> / <code>denied</code>:</p>
+<ol>
+<li>Location: <code>reports/&lt;a real report id&gt;</code>, operation <strong>update</strong>.</li>
+<li>Authenticated as the <strong>student</strong> uid, send <code>{"status": "resolved"}</code> → <strong>denied</strong>.</li>
+<li>Same request as the <strong>staff</strong> uid → <strong>allowed</strong>.</li>
+</ol>
+<p>That is a ten-second, unambiguous demonstration that the rule — not the UI — is doing the enforcement. Screen-record it.</p>
+<h3>Why a <code>users</code> document instead of custom claims</h3>
+<p>Custom claims (<code>admin.auth().setCustomUserClaims</code>) need the Admin SDK — a Cloud Function or a trusted server. That is a backend this assignment does not ask for. The <code>users</code> document is checkable from rules with one <code>get()</code>.</p>
+<p><strong>The honest trade-off to state in the report:</strong> <code>get()</code> counts as a document read and is billed, and rules are evaluated per request. Custom claims avoid that read, but require a server to mint them. For a 500-report campus app the extra read is irrelevant; the operational simplicity is worth more. <em>That paragraph is a strong "justification of a major technical decision".</em></p>
+<hr />
+<h2>6. Storage — SUPERSEDED (photographs now go to Cloudinary)</h2>
+<blockquote>
+<p><strong>Update, 06 November.</strong> Firebase Storage requires the paid <strong>Blaze</strong> plan for<br />
+new projects, and the instructor has permitted an equivalent cloud storage<br />
+service. Incident photographs are therefore hosted on <strong>Cloudinary</strong>, using an<br />
+<strong>unsigned upload preset</strong> (designed for client-side uploads, so no API secret<br />
+ships in the app). The architecture is unchanged: upload → receive a public<br />
+HTTPS URL → store it in <code>photoUrls</code>. Because storage was already behind<br />
+<code>StorageService</code>, the swap touched one class plus one config file.<br />
+<code>firebase/storage.rules</code> is retained in the repo to document the original<br />
+design. See §8 (challenges) for the write-up.</p>
+<p><em>The original Firebase Storage design follows, for reference.</em></p>
+</blockquote>
+<h3>Original design (not deployed)</h3>
+<pre><code class="language-javascript">rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /reports/{uid}/{fileName} {
+      allow read: if request.auth != null;
+
+      // Only you can write into your own folder, only images, max 5 MB.
+      allow write: if request.auth != null
+                   &amp;&amp; request.auth.uid == uid
+                   &amp;&amp; request.resource.size &lt; 5 * 1024 * 1024
+                   &amp;&amp; request.resource.contentType.matches('image/.*');
+    }
+  }
+}
+</code></pre>
+<p>Upload path: <code>reports/{uid}/{millis}.jpg</code> — so a user can only ever overwrite their own images.</p>
+<p>On the client, compress before upload rather than after: <code>ImagePicker().pickImage(source: ..., imageQuality: 70, maxWidth: 1280)</code>. A 4 MB phone photo becomes ~300 KB, the upload finishes inside the demo, and the Storage bill stays at zero.</p>
+<p><strong>Validate twice, in two places:</strong> the client checks the file is an image and under 5 MB to give a friendly message; the rules check the same thing because the client cannot be trusted. Say both sentences in the report — it shows you understand defence in depth.</p>
+<hr />
+<h2>7. State management — Cubit</h2>
+<p><strong>Recommendation: Cubit (<code>flutter_bloc</code>).</strong></p>
+<p>Why, specifically for you:</p>
+<ul>
+<li>The assignment explicitly lists Cubit as acceptable, and <code>setState()</code> alone is called out as insufficient.</li>
+<li>Your Final Project (deadline Mon 23 Nov) already commits to Cubit. <strong>Learning it once serves both assignments</strong> — that is the single strongest reason.</li>
+<li>Cubit separates state from UI in a way you can point at on camera: <code>emit(ReportLoaded(reports))</code>, and the widget rebuilds via <code>BlocBuilder</code>.</li>
+</ul>
+<p><strong>Structure:</strong> three cubits, not one.</p>
+<table>
+<thead>
+<tr>
+<th>Cubit</th>
+<th>State</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AuthCubit</code></td>
+<td><code>AuthInitial / AuthLoading / Authenticated(AppUser) / Unauthenticated / AuthError</code></td>
+<td>sign in, register, sign out, <strong>load the user's role</strong></td>
+</tr>
+<tr>
+<td><code>ReportCubit</code></td>
+<td><code>ReportsLoading / ReportsLoaded(list, filter) / ReportsError</code></td>
+<td>stream reports, search, filter</td>
+</tr>
+<tr>
+<td><code>StaffCubit</code></td>
+<td><code>StaffIdle / StaffSaving / StaffUpdated / StaffError</code></td>
+<td>change status, write timeline entry</td>
+</tr>
+</tbody>
+</table>
+<p><code>AuthCubit</code> owning the role is the key design point: the app must know whether to show the staff queue, and it must load that from the <code>users</code> document immediately after auth — never from anything the user can type.</p>
+<blockquote>
+<p>If the deadline turns out to be within days rather than weeks, say so and we switch to <strong>Provider/ChangeNotifier</strong>, which you have already shipped once and which is also explicitly allowed. The architecture above does not change — only the <code>cubits/</code> folder becomes <code>providers/</code>.</p>
+</blockquote>
+<hr />
+<h2>8. Roles and how a staff account exists</h2>
+<p>Sign-up always produces <code>role: 'student'</code> (enforced by rules). A staff account is made once, manually:</p>
+<ol>
+<li>Register normally in the app with the staff email.</li>
+<li>In <strong>Firestore → <code>users</code> → that uid</strong>, change <code>role</code> from <code>student</code> to <code>staff</code> and add <code>department</code>.</li>
+</ol>
+<p>Document that step in the README. It is legitimate — the assignment asks for roles and access control, not an admin console — and it is honest. Do <strong>not</strong> build a "become staff" button; that would be a backdoor and would contradict your own rules.</p>
+<p>For the demo video, have <strong>two accounts ready before you record</strong>: <code>amina@campus.edu</code> (student) and <code>staff@campus.edu</code> (staff). Do not create accounts on camera.</p>
+<hr />
+<h2>9. Status lifecycle</h2>
+<pre><code>submitted ──► inProgress ──► resolved
+    │              │
+    └──────────────┴──► (staff may also send back to inProgress)
+</code></pre>
+<p>Rules to implement in a pure function so it can be unit-tested:</p>
+<ul>
+<li>Only staff may change status — enforced in rules <strong>and</strong> in the Cubit.</li>
+<li>Every change appends to <code>timeline</code>: <code>{status, at, byUid, byName, note}</code>.</li>
+<li>Moving to <code>resolved</code> sets <code>resolvedAt</code> server-side.</li>
+<li>A resolved report cannot silently reopen — staff must pass through <code>inProgress</code>. This is a one-line guard and a nice detail to mention.</li>
+</ul>
+<hr />
+<h2>10. Testing strategy</h2>
+<p>The report needs a testing section, so test the parts that are actually testable without a device:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Test type</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/validators.dart</code></td>
+<td><strong>Unit</strong></td>
+<td>Title ≥ 6 chars, description ≥ 15, category required, location required. No Firebase needed — pure functions</td>
+</tr>
+<tr>
+<td><code>models/report.dart</code></td>
+<td><strong>Unit</strong></td>
+<td><code>toMap</code>/<code>fromMap</code> round-trip, timestamp handling</td>
+</tr>
+<tr>
+<td><code>logic/status_machine.dart</code></td>
+<td><strong>Unit</strong></td>
+<td>Legal and illegal transitions (<code>resolved → submitted</code> rejected)</td>
+</tr>
+<tr>
+<td>Login form</td>
+<td><strong>Widget</strong></td>
+<td>Submitting empty shows validation errors</td>
+</tr>
+<tr>
+<td>Report form</td>
+<td><strong>Widget</strong></td>
+<td>Cannot submit without a category</td>
+</tr>
+<tr>
+<td>Firestore rules</td>
+<td><strong>Emulator</strong> (optional, high value)</td>
+<td>A student write to <code>status</code> is rejected</td>
+</tr>
+</tbody>
+</table>
+<p><code>flutter test</code> must be green before submission — screenshot it for the report. Rules tests via <code>firebase emulators:start</code> are the differentiator if you have a spare evening, but the app is not blocked on them.</p>
+<hr />
+<h2>11. Build order — the solo method</h2>
+<p>The group method (parallelise by screen, one file per owner) does not apply to one person. The bottleneck changes: you cannot parallelise, so <strong>sequence by risk, not by screen</strong>. Firebase and the rules are the only things that can silently cost days.</p>
+<p><strong>Build one vertical slice end-to-end before any polish:</strong></p>
+<pre><code>register → role loads → submit report with photo → appears in list → staff logs in → changes status → timeline updates
+</code></pre>
+<p>If that path works, everything else is screens. If it does not, no amount of UI helps.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>Firebase project + Android app + <code>flutterfire configure</code> + Auth/Email enabled + Firestore + <strong>Storage on Blaze</strong></td>
+<td>App boots and prints a uid</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td><code>users</code> doc written on register; <code>AuthCubit</code> exposes role</td>
+<td>Role shown on Profile</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Report form + Storage upload + Firestore write</td>
+<td>A report with a photo exists in the console</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>List + filter + details + timeline</td>
+<td>Student journey complete</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Staff queue + status update + rules deployed</td>
+<td><strong>Rules reject a student status write</strong> ← the money gate</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Home dashboard, Profile, polish, empty/error states</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Tests, report, video</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. Report outline — mapped to the brief</h2>
+<p>Write it in the brief's order; markers look for the headings.</p>
+<ol>
+<li><strong>Introduction</strong> — the campus problem, one paragraph, cited.</li>
+<li><strong>Application architecture</strong> — the three layers, the one-direction rule, <em>Figure 1: architecture diagram</em>.</li>
+<li><strong>Firebase data structure</strong> — schema, <em>Figure 2: collection diagram</em>, the denormalisation and array-vs-subcollection trade-offs.</li>
+<li><strong>State management approach</strong> — Cubit, the three cubits, why not Provider/BLoC, why not <code>setState</code>.</li>
+<li><strong>User roles and access control</strong> — the rules file, the three proofs, client-hiding-vs-server-enforcement, custom-claims trade-off.</li>
+<li><strong>UI/UX decisions</strong> — category-first capture (one tap to the right form), status colour coding, optimistic vs pessimistic update, empty states.</li>
+<li><strong>Testing strategy</strong> — the table in §10, <code>flutter test</code> screenshot.</li>
+<li><strong>Challenges encountered</strong> — <em>write these down as they happen.</em> Candidates: Storage requiring Blaze, composite indexes, the role race on first login, photo compression.</li>
+<li><strong>Lessons learned</strong> — two or three specific ones, not platitudes.</li>
+<li><strong>References</strong> — IEEE style, including Flutter, Firebase, and <code>flutter_bloc</code> docs.</li>
+</ol>
+<p>Every claim about <em>why</em> is worth more than a claim about <em>what</em>. That is what separates a description from a technical report.</p>
+<hr />
+<h2>13. Blockers to clear tonight</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Blocker</th>
+<th>Why it matters</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>~~Firebase Storage needs the Blaze plan~~</td>
+<td><strong>RESOLVED 06 Nov:</strong> instructor permitted an alternative host. Photographs now go to <strong>Cloudinary</strong> via an unsigned upload preset; the swap is confined to <code>StorageService</code> + <code>cloud_config.dart</code>. No billing required anywhere in this build</td>
+<td>Done — document the substitution in §8 of the report</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No Firebase CLI, no FlutterFire CLI</td>
+<td>You cannot run <code>flutterfire configure</code></td>
+<td><code>npm i -g firebase-tools</code> then <code>dart pub global activate flutterfire_cli</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>classTasks/test_connection/lib/main.dart</code> is broken</td>
+<td><code>MaterialApp</code> is given a <code>child:</code> parameter, which it does not have. The project does not compile</td>
+<td>Do <strong>not</strong> copy that file. Copy only its <code>pubspec</code> dependency versions and the <code>Firebase.initializeApp(options:)</code> + <code>StreamBuilder&lt;User?&gt;</code> pattern</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Two accounts needed for the video</td>
+<td>Creating accounts on camera wastes minutes and risks failure</td>
+<td>Register both before recording; promote the staff one in the console</td>
+</tr>
+</tbody>
+</table>
+<div class="footer">
+<b>Campus Incident Reporting</b> · Technical Plan · 02 November 2026
+</div>
+</body></html>

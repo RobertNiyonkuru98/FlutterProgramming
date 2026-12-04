@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Final Project — Requirements Checklist</title>
+<style>
+:root{
+  --ink:#16202b; --muted:#5a6b7b; --line:#dbe3ea; --soft:#f6f8fa;
+  --accent:#0b6b5f; --accent-soft:#e6f2f0; --warn:#a8410d; --warn-soft:#fdf1e7;
+  --hi:#8a1c1c; --hi-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.62; max-width:920px; margin:0 auto;
+  padding:56px 40px 96px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.05em; line-height:1.2; margin:0 0 .15em; letter-spacing:-.02em}
+h1+h2{border:0; margin-top:.1em; color:var(--muted); font-weight:600; font-size:1.06em; padding:0}
+h1+h2+h3{border:0;margin-top:.6em}
+h2{
+  font-size:1.42em; margin:2.2em 0 .7em; padding-top:.55em;
+  border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.12em; margin:1.9em 0 .5em; color:var(--accent)}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--accent)}
+strong{color:#0d1720}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+/* tables */
+table{border-collapse:collapse; width:100%; margin:1.1em 0 1.5em; font-size:.92em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.95em}
+tbody tr:nth-child(even){background:#fbfcfd}
+/* blockquotes */
+blockquote{
+  margin:1.3em 0; padding:14px 20px; border-left:4px solid var(--accent);
+  background:var(--accent-soft); border-radius:0 6px 6px 0;
+}
+blockquote p{margin:.35em 0}
+blockquote h3{margin-top:0; color:var(--accent)}
+/* code */
+code{
+  background:#eef2f5; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+pre{background:#f4f7f9; border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto}
+pre code{background:none; padding:0; font-size:.86em; line-height:1.5}
+/* task lists */
+ul li{margin:.3em 0}
+input[type=checkbox]{margin-right:7px}
+/* print */
+@page{size:A4; margin:16mm 14mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.4pt; line-height:1.5}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>Final Project — Requirements Checklist</h1>
+<h2>Every checkable line in the brief. Tick weekly. Unticked rows are the grade.</h2>
+<p>Legend: ☐ not started · ◐ in progress · ☑ done · ✗ breached</p>
+<hr />
+<h2>⛔ Zero-or-not-graded (check these first, every week)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td>Application runs as a <strong>mobile app</strong> on a physical device <strong>or</strong> mobile emulator</td>
+<td>Robert</td>
+<td><strong>"Web, desktop, and Chrome builds will receive zero."</strong> Never <code>-d chrome</code></td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Group Contribution Tracker</strong> copied and completed</td>
+<td>Robert</td>
+<td><strong>"Failure to submit the completed contribution tracker will result in the group assignment not being graded."</strong></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Repository is accessible to reviewers</td>
+<td>Robert</td>
+<td>Test in a private browser window, not logged in</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Demo video accessible to reviewers</td>
+<td>Robert</td>
+<td>Same test</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>File named <code>Group#_Final_Project_Submission.pdf</code></td>
+<td>Robert</td>
+<td>Exact pattern</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>A. Flutter UI and Architecture</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td>Figma prototype implemented in Flutter</td>
+<td>Deborah + Elie</td>
+<td>Screen-by-screen comparison against Part 1 Figma</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Visual consistency across screens</td>
+<td>Deborah + Elie</td>
+<td>Shared theme: colour, type scale, spacing tokens in one file</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Functional navigation between screens</td>
+<td>Deborah</td>
+<td>Every screen reachable; back navigation works</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Interactive widgets (inputs, filters, buttons, states)</td>
+<td>All</td>
+<td>Taps do something real, not just navigate</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Advanced state management — <strong>BLoC, Cubit, Riverpod or similar</strong></td>
+<td>Robert</td>
+<td>One named library, applied consistently</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong><code>setState()</code> not used as the state management approach</strong></td>
+<td>Robert</td>
+<td><code>grep -rn "setState(" lib/</code> before every merge</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Clean Architecture</strong> — separated layers (presentation, data, domain)</td>
+<td>Robert</td>
+<td>Folder structure visible in the repo</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>No application files sitting directly in <code>lib/</code></strong></td>
+<td>Robert</td>
+<td><code>lib/</code> contains folders only, plus <code>main.dart</code></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Widgets focused and reusable; <strong>stateless where appropriate</strong></td>
+<td>All</td>
+<td>No 500-line widget files</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>B. Database Design and Firebase Integration</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td><strong>ERD prepared <em>before</em> implementation</strong></td>
+<td>David</td>
+<td>Screenshot/PDF of the ERD with a date predating the Firestore collections</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>ERD includes <strong>entities, attributes, relationships</strong></td>
+<td>David</td>
+<td>Every entity the app actually uses</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>ERD includes <strong>primary keys and foreign keys</strong></td>
+<td>David</td>
+<td>Document IDs as PKs; reference fields as FKs</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Database implemented in <strong>Cloud Firestore</strong> (or RTDB)</td>
+<td>David</td>
+<td>Live console walkthrough</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>ERD accurately represents the implemented database</strong></td>
+<td>David</td>
+<td>Side-by-side: ERD entity ↔ Firestore collection, field ↔ attribute</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>CRUD functional and integrated with the UI</strong></td>
+<td>David</td>
+<td>Create/Read/Update/Delete each demonstrated through the app</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>≥2 authentication methods</strong> (e.g. email/password <strong>and</strong> Google)</td>
+<td>Igihozo</td>
+<td>Both shown in the video</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Registration, login and logout</strong> implemented</td>
+<td>Igihozo</td>
+<td>All three, both methods</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Firebase security rules</strong> configured</td>
+<td>Igihozo</td>
+<td>Rules committed in the repo, not just set in the console</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Rules <strong>protect user data and prevent unauthorised access</strong></td>
+<td>Igihozo</td>
+<td>Demonstrate a second account being denied — screenshots in the report</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>C. GitHub Collaboration</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td><strong>Every team member made meaningful contributions</strong></td>
+<td>All</td>
+<td><code>git shortlog -sne</code> shows all five</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Branches used for feature development</strong></td>
+<td>All</td>
+<td><code>git branch -a</code> shows feature branches per person</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Descriptive commit messages</strong></td>
+<td>All</td>
+<td>No "update" / "fix" / "final"</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Commit regularly</strong> — history shows progress over time</td>
+<td>All</td>
+<td>Commits spread across the whole period, not one dump</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Git history supports <strong>individual</strong> contribution claims</td>
+<td>All</td>
+<td>Cross-check against the contribution tracker</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>D. Testing and Code Quality</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td><strong>≥1 widget test</strong> implemented and passing</td>
+<td>Elie (gate)</td>
+<td><code>flutter test</code> output pasted into the report</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>≥1 unit test</strong> implemented and passing</td>
+<td>Elie (gate)</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><code>dart format</code> run</td>
+<td>Elie</td>
+<td><code>dart format --set-exit-if-changed .</code> exits 0</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><code>flutter analyze</code> — <strong>all warnings and issues resolved</strong></td>
+<td>Elie</td>
+<td>Output must read "No issues found!"</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Builds and runs on a physical device or mobile emulator</td>
+<td>Robert</td>
+<td>Re-verified on a clean machine before submission</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Deliverable A — Final Project Report (PDF)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td>Project overview and implemented functionalities</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Link to the accessible GitHub repository</strong></td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Setup instructions</strong> for building and running the app</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>ERD</strong> and description of the implemented database architecture</td>
+<td>David</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Explanation of <strong>Firebase security rules</strong> and how they protect user data</td>
+<td>Igihozo</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Testing performed and results</strong></td>
+<td>Elie</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Known Limitations and Future Work</strong> subsection</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Body text <strong>Times New Roman 12pt</strong></td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Headings <strong>14pt</strong></td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Filename <strong><code>Group#_Final_Project_Submission.pdf</code></strong></td>
+<td>Robert</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Deliverable B — Demo Video (10–15 minutes)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td>Length <strong>10–15 minutes</strong> (not 9, not 16)</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Major features and navigation demonstrated</td>
+<td>All</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Both authentication methods</strong> and their flows</td>
+<td>Igihozo</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>CRUD through the app, with the corresponding changes visible in Firebase</strong></td>
+<td>David — split screen: app on left, Firestore console on right</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>App <strong>running on a physical device or mobile emulator</strong> — device frame visible</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Every group member presents</strong> an aspect</td>
+<td>All</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>No team introductions</strong> — straight into the app</td>
+<td>Robert</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Deliverable C — Group Contribution Tracker</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td>Copy made of the provided tracker</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Every member's contributions documented</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Consistent with the git history (reviewers will compare)</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Submitted as part of the package</td>
+<td>Robert</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Live demonstration readiness</h2>
+<p>Reviewers will ask these five questions. Rehearse the answers.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Question</th>
+<th>Who answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td>How does the ERD correspond to the implemented Firebase database?</td>
+<td>David</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Why is your chosen state management approach appropriate?</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>How do the security rules protect data?</td>
+<td>Igihozo</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>How does testing validate the application's functionality?</td>
+<td>Elie</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>How does the GitHub history demonstrate collaboration and individual contributions?</td>
+<td>Robert</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Weekly review</h2>
+<p>Every Friday, count the ☑. Anything ☐ or ✗ becomes Monday's first agenda item.<br />
+If a row is still ☐ in <strong>week 3</strong>, tell me — that row is a grade.</p>
+</body></html>

@@ -21,6 +21,7 @@ Quotation convention: verbatim from the transcript; `...` marks an omission.
 > and have no plan at all for an emergency.
 
 **Demographics**
+
 | Field | Value |
 |---|---|
 | Name | Stephane Tchatchum |
@@ -68,6 +69,7 @@ friend through Britam's verification process and watched it stall.
 > out, because they currently pay upfront and claim reimbursement afterwards.
 
 **Demographics**
+
 | Field | Value |
 |---|---|
 | Name | Kami |
@@ -112,6 +114,7 @@ a phone call made first, before it becomes a claim made later.
 > separate journey to a different pharmacy.
 
 **Demographics**
+
 | Field | Value |
 |---|---|
 | Name | Kevin |
@@ -159,6 +162,7 @@ medicine itself.
 > searching across closed pharmacies and a distant hospital.
 
 **Demographics**
+
 | Field | Value |
 |---|---|
 | Name | Jospin |

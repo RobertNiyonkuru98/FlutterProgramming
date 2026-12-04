@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 import '../services/todo_service.dart';
+import '../services/theme_service.dart';
 
 class TodoList extends StatefulWidget {
   const TodoList({super.key});
@@ -147,6 +148,30 @@ class _TodoListState extends State<TodoList> {
       appBar: AppBar(
         title: const Text('Firestore Todo App'),
         actions: [
+          // Step 3: Switch to toggle between Dark Mode and Light Mode
+          Consumer<ThemeProvider>(
+            builder: (context, themeProvider, _) {
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    themeProvider.isDarkMode ? Icons.dark_mode : Icons.light_mode,
+                    size: 20,
+                  ),
+                  Switch(
+                    value: themeProvider.isDarkMode,
+                    onChanged: (val) => themeProvider.toggleTheme(val),
+                  ),
+                ],
+              );
+            },
+          ),
+          // Clear completed button
+          IconButton(
+            icon: const Icon(Icons.delete_sweep),
+            onPressed: _deleteCompletedTodos,
+            tooltip: 'Clear Completed',
+          ),
           // Logout button
           IconButton(
             icon: const Icon(Icons.logout),

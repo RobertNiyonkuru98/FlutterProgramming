@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> MediMatch — 5-Day Build Plan</title>
+<style>
+:root{
+  --ink:#16202b; --muted:#5a6b7b; --line:#dbe3ea; --soft:#f6f8fa;
+  --accent:#0b6b5f; --accent-soft:#e6f2f0; --warn:#a8410d; --warn-soft:#fdf1e7;
+  --hi:#8a1c1c; --hi-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.62; max-width:920px; margin:0 auto;
+  padding:56px 40px 96px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.05em; line-height:1.2; margin:0 0 .15em; letter-spacing:-.02em}
+h1+h2{border:0; margin-top:.1em; color:var(--muted); font-weight:600; font-size:1.06em; padding:0}
+h1+h2+h3{border:0;margin-top:.6em}
+h2{
+  font-size:1.42em; margin:2.2em 0 .7em; padding-top:.55em;
+  border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.12em; margin:1.9em 0 .5em; color:var(--accent)}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--accent)}
+strong{color:#0d1720}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+/* tables */
+table{border-collapse:collapse; width:100%; margin:1.1em 0 1.5em; font-size:.92em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.95em}
+tbody tr:nth-child(even){background:#fbfcfd}
+/* blockquotes */
+blockquote{
+  margin:1.3em 0; padding:14px 20px; border-left:4px solid var(--accent);
+  background:var(--accent-soft); border-radius:0 6px 6px 0;
+}
+blockquote p{margin:.35em 0}
+blockquote h3{margin-top:0; color:var(--accent)}
+/* code */
+code{
+  background:#eef2f5; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+pre{background:#f4f7f9; border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto}
+pre code{background:none; padding:0; font-size:.86em; line-height:1.5}
+/* task lists */
+ul li{margin:.3em 0}
+input[type=checkbox]{margin-right:7px}
+/* print */
+@page{size:A4; margin:16mm 14mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.4pt; line-height:1.5}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>MediMatch — 5-Day Build Plan</h1>
+<h2>Replanned Wednesday 18 November 2026, 21:40</h2>
+<h3>Deadline: Monday 23 November 23:59 · Submit: <strong>Sunday 22 November</strong></h3>
+<p><strong>This supersedes <code>Final-Project-Master-Plan.md</code> and <code>Final-Project-Assignments.md</code>.</strong><br />
+Those were built for a 21-day runway starting 2 November. That runway is gone —<br />
+16 days passed while the plan sat. The real position: <strong>5 days, 4 weekdays.</strong></p>
+<hr />
+<h2>1. The correction you flagged</h2>
+<p>Two things were wrong, and only one of them matters now.</p>
+<p><strong>The name.</strong> The app is <strong>MediMatch — "Healthcare Access Companion"</strong> (Rwanda),<br />
+not <code>pharma_finder</code>. Where the name is baked in and what each fix costs:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Current</th>
+<th>Fix</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display name (what reviewers see on the phone)</td>
+<td><code>android:label="pharma_finder"</code></td>
+<td><code>MediMatch</code></td>
+<td><strong>2 min</strong> ✅ do it</td>
+</tr>
+<tr>
+<td>Dart package</td>
+<td><code>name: pharma_finder</code> + 3 imports</td>
+<td><code>medimatch</code></td>
+<td>~10 min ✅ optional</td>
+</tr>
+<tr>
+<td><code>applicationId</code> / <code>namespace</code></td>
+<td><code>rw.alu.pharma_finder</code></td>
+<td>—</td>
+<td><strong>❌ don't.</strong> Breaks Igihozo's Firebase registration, needs a new <code>google-services.json</code> + re-added SHA-1. 1–2 h of risk for something no reviewer ever sees</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The designs.</strong> All 8 screens are in <code>Assignments/MediMatch/</code>. They're excellent —<br />
+specific, real Rwandan providers, real insurance schemes, real emergency numbers.<br />
+That detail is an asset for the report and the demo <strong>provided the seeded data is<br />
+labelled as demo data</strong> (see §7).</p>
+<hr />
+<h2>2. Screen inventory and ownership</h2>
+<p>Eight screens. Two per person, matched so nobody is both overloaded and blocked.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screen</th>
+<th>Owner</th>
+<th>Load</th>
+<th>Build notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Welcome Onboarding</strong></td>
+<td><strong>Robert</strong></td>
+<td>Light</td>
+<td>Static. Hero card, 3 feature rows, "Get Started", "Skip for now"</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SignIn &amp; SignUp</strong></td>
+<td><strong>Igihozo</strong></td>
+<td><strong>Heavy</strong></td>
+<td>One screen, Phone/Email tabs, <code>+250</code> phone field, <strong>Google sign-in</strong>, Guest Explorer. <strong>This screen alone satisfies the two-auth-methods rubric row</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Select Insurance</strong></td>
+<td><strong>Robert</strong></td>
+<td>Medium</td>
+<td>7 radio cards + search. Writes the user's plan → <strong>CRUD create/update</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Location Permission</strong></td>
+<td><strong>Robert</strong></td>
+<td>Light</td>
+<td>Permission explainer + "Use My Current Location" / "Enter Manually"</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Home</strong></td>
+<td><strong>Deborah</strong></td>
+<td><strong>Heavy</strong></td>
+<td>Policy card, search field, filter chips, map card, provider cards, SOS banner, bottom nav</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Search Directory</strong></td>
+<td><strong>Deborah</strong></td>
+<td><strong>Heavy</strong></td>
+<td>Multi-select insurance, hours, radius, needs filters, result list</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Emergency / SOS</strong></td>
+<td><strong>Elie</strong></td>
+<td><strong>Heavy</strong></td>
+<td>GPS readout, CALL 112, services directory (112 / 111 / 3512), First Responder ID, 3 trauma centres, first-aid cards</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Profile Passport</strong></td>
+<td><strong>Elie</strong></td>
+<td>Medium</td>
+<td>Profile header, insurance card, radius slider, two toggles, settings list, logout</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Shared shell (Robert):</strong> <code>BottomNavigationBar</code> with Home / Search / SOS / Profile —<br />
+matching the designs exactly. Build this <strong>first</strong>, because four screens hang off it.</p>
+<hr />
+<h2>3. Design tokens — sampled from the actual PNGs</h2>
+<p>Give these to Deborah and Elie tonight so five people produce one app, not five.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primary</code></td>
+<td><code>#016960</code></td>
+<td>buttons, active nav, progress bar, selected chips</td>
+</tr>
+<tr>
+<td><code>primaryDark</code></td>
+<td><code>#00645B</code></td>
+<td>pressed states</td>
+</tr>
+<tr>
+<td><code>primaryTint</code></td>
+<td><code>#D8F7F8</code></td>
+<td>mint card backgrounds, verified badges</td>
+</tr>
+<tr>
+<td><code>primaryTintAlt</code></td>
+<td><code>#E3F7FA</code></td>
+<td>selected list rows</td>
+</tr>
+<tr>
+<td><code>lavender</code></td>
+<td><code>#EFF0FD</code></td>
+<td>insurance icon tiles</td>
+</tr>
+<tr>
+<td><code>lavenderDeep</code></td>
+<td><code>#E6E9FB</code></td>
+<td>secondary chips</td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>#CE5150</code></td>
+<td>emergency text, SOS</td>
+</tr>
+<tr>
+<td><code>dangerTint</code></td>
+<td><code>#FFDAD6</code></td>
+<td>emergency banner background</td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td><code>#FFFFFF</code></td>
+<td>cards</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td><code>#F7F7FB</code></td>
+<td>page background</td>
+</tr>
+<tr>
+<td><code>ink</code></td>
+<td><code>#161325</code></td>
+<td>primary text</td>
+</tr>
+<tr>
+<td><code>muted</code></td>
+<td><code>#6B7280</code></td>
+<td>secondary text</td>
+</tr>
+</tbody>
+</table>
+<p>Put them in <code>lib/core/theme/app_theme.dart</code> as constants plus a<br />
+<code>ThemeData(colorScheme: .fromSeed(seedColor: Color(0xFF016960)))</code>. <strong>Everything</strong><br />
+reads from that file — no hardcoded colours in screens.</p>
+<hr />
+<h2>4. Data model (David — ERD first, then collections)</h2>
+<p>The brief requires the ERD to exist <em>before</em> implementation. Draft it tonight.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Key attributes</th>
+<th>Relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>uid (PK), name, phone, email, bloodType, allergies, nextOfKinName, nextOfKinPhone, homeArea, searchRadiusKm, createdAt</td>
+<td>1—N <code>favourites</code>, 1—1 <code>user_insurance</code></td>
+</tr>
+<tr>
+<td><code>insurance_plans</code></td>
+<td>planId (PK), name, provider, category</td>
+<td>1—N <code>user_insurance</code>, N—N <code>facilities</code> via acceptance</td>
+</tr>
+<tr>
+<td><code>user_insurance</code></td>
+<td>userId (FK), planId (FK), memberPolicyId, validThrough, isPrimary</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>facilities</code></td>
+<td>facilityId (PK), name, type, area, address, lat, lng, opensAt, closesAt, languages[], phone, rating, isEmergency, traumaLevel, acceptedPlanIds[]</td>
+<td>1—N <code>favourites</code></td>
+</tr>
+<tr>
+<td><code>favourites</code></td>
+<td>userId (FK), facilityId (FK), createdAt</td>
+<td>join table</td>
+</tr>
+<tr>
+<td><code>emergency_contacts</code></td>
+<td>contactId (PK), label, number, category</td>
+<td>seeded: 112, 111, 3512</td>
+</tr>
+<tr>
+<td><code>first_aid_guides</code></td>
+<td>guideId (PK), title, priority, steps[]</td>
+<td>seeded, read offline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seed data</strong> (David, Thursday): 14 facilities across Remera / Nyagatare / Kicukiro /<br />
+Kibagabaga, the 7 insurance plans from the Select Insurance screen, and the 3<br />
+emergency numbers. Seeded from the designs so the app looks like the Figma.</p>
+<p><strong>CRUD demonstration mapped to real screens:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Screen</th>
+<th>Who demos it in the video</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Create</strong></td>
+<td>Select Insurance → save plan; Home → favourite a provider</td>
+<td>Robert</td>
+</tr>
+<tr>
+<td><strong>Read</strong></td>
+<td>Home + Search → facility list from Firestore</td>
+<td>Deborah</td>
+</tr>
+<tr>
+<td><strong>Update</strong></td>
+<td>Profile → edit name/radius; change insurance plan</td>
+<td>Elie</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Home → remove favourite</td>
+<td>Deborah</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Day by day</h2>
+<h3>Tonight — Wednesday 18 Nov (≈2 hours left)</h3>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Igihozo</strong></td>
+<td>Create the Firebase project. Register Android app with package <code>rw.alu.pharma_finder</code> and SHA-1 <code>CC:38:90:76:13:78:7A:D5:17:97:4C:14:57:75:CE:DE:56:60:FE:64</code>. Enable <strong>Email/Password</strong> and <strong>Google</strong></td>
+</tr>
+<tr>
+<td><strong>David</strong></td>
+<td><strong>Draft the ERD</strong> (§4). Commit to <code>/docs/erd.png</code> with today's date</td>
+</tr>
+<tr>
+<td><strong>Deborah</strong></td>
+<td><code>lib/core/theme/app_theme.dart</code> from §3, then start <strong>Home</strong> — static first, mock data</td>
+</tr>
+<tr>
+<td><strong>Elie</strong></td>
+<td>Start <strong>Emergency/SOS</strong> — static layout, hardcoded numbers</td>
+</tr>
+<tr>
+<td><strong>Robert</strong></td>
+<td>Set <code>android:label="MediMatch"</code>; build the <strong>shared bottom-nav shell</strong>; push. Read <code>facilities_cubit.dart</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tonight is about unblocking, not finishing.</strong> If Igihozo's Firebase project<br />
+exists by midnight, auth can land tomorrow. If not, Thursday is lost.</p>
+</blockquote>
+<h3>Thursday 19 — Auth and data</h3>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Igihozo</strong></td>
+<td><strong>Auth end-to-end</strong>: Phone/Email tabs, register, login, logout, <strong>Google sign-in</strong>. <code>google_sign_in</code> is <strong>v7 — a breaking redesign</strong> (singleton, <code>initialize()</code> first, auth ≠ authorization). Read the package migration guide, not a blog post</td>
+</tr>
+<tr>
+<td><strong>David</strong></td>
+<td>Collections + seed data + <strong>security rules</strong> committed to <code>firebase/firestore.rules</code>; denial path tested with a second account, screenshotted</td>
+</tr>
+<tr>
+<td><strong>Deborah</strong></td>
+<td>Home wired to David's facility repository — real Firestore data replaces mock</td>
+</tr>
+<tr>
+<td><strong>Elie</strong></td>
+<td>SOS complete: 112 dial, services directory, trauma centres list</td>
+</tr>
+<tr>
+<td><strong>Robert</strong></td>
+<td>Welcome + Select Insurance + Location screens</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Thu exit:</strong> a user can register and log in with <strong>both</strong> methods, and Home shows<br />
+real Firestore facilities on a phone.</p>
+<h3>Friday 20 — Finish, then freeze</h3>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deborah</strong></td>
+<td>Search Directory with the four filter groups</td>
+</tr>
+<tr>
+<td><strong>Elie</strong></td>
+<td>Profile Passport + profile update (CRUD)</td>
+</tr>
+<tr>
+<td><strong>Robert</strong></td>
+<td>Wire Select Insurance → Firestore (CRUD create), favourites (create/delete), bottom-nav routing</td>
+</tr>
+<tr>
+<td><strong>David</strong></td>
+<td>CRUD complete + ERD↔Firestore reconciliation table for the report</td>
+</tr>
+<tr>
+<td><strong>Igihozo</strong></td>
+<td>Auth error states, session persistence, rules hardened</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⛔ FEATURE FREEZE — Friday 22:00.</strong> Anything unfinished goes to <em>Known<br />
+Limitations</em>. No new screens after this.</p>
+<h3>Saturday 21 — Quality and documentation</h3>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Elie</strong></td>
+<td><code>flutter analyze</code> → <strong>0 issues</strong>, <code>dart format</code>, tests green (target: one widget + one unit test per person)</td>
+</tr>
+<tr>
+<td><strong>Robert</strong></td>
+<td>Report: overview, functionalities, setup instructions, GitHub link, Known Limitations. <strong>Times New Roman 12pt body / 14pt headings</strong></td>
+</tr>
+<tr>
+<td><strong>David</strong></td>
+<td>ERD section + correspondence table</td>
+</tr>
+<tr>
+<td><strong>Igihozo</strong></td>
+<td>Security-rules section + denial screenshots</td>
+</tr>
+<tr>
+<td><strong>All</strong></td>
+<td>Record their own 2–3 minute video segment</td>
+</tr>
+</tbody>
+</table>
+<h3>Sunday 22 — Assemble and submit</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Morning</td>
+<td>Report PDF — filename <strong><code>Group#_Final_Project_Submission.pdf</code></strong>. Video edited to <strong>10:00–15:00</strong></td>
+</tr>
+<tr>
+<td>Midday</td>
+<td>Contribution tracker completed</td>
+</tr>
+<tr>
+<td>Afternoon</td>
+<td>Repo + video opened in a <strong>private window, logged out</strong></td>
+</tr>
+<tr>
+<td><strong>Evening</strong></td>
+<td><strong>SUBMIT</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Monday 23 — buffer only. Do not plan work here.</h3>
+<hr />
+<h2>6. What is already banked</h2>
+<p>Don't rebuild these — they're done and verified:</p>
+<ul>
+<li>Clean Architecture scaffold, 21 folders, committed and pushed</li>
+<li>Working Cubit template (<code>entity → state → cubit → screen</code>) with loading/empty/error</li>
+<li><strong>1 unit test file (5 cases) + 1 widget test file (2 cases) — the rubric minimum</strong></li>
+<li><code>flutter analyze</code> → <strong>No issues found!</strong></li>
+<li><code>dart format</code> → clean</li>
+<li>Debug APK builds; physical TECNO device attached</li>
+<li>SHA-1 extracted and verified</li>
+</ul>
+<p>That's four rubric rows (tests, analyze, format, mobile build) already satisfied.</p>
+<hr />
+<h2>7. Risks specific to MediMatch</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Why it bites here</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trying for a real map</strong></td>
+<td>The designs show an <em>illustrated</em> map, not a live one</td>
+<td><strong>Do not add Google Maps / <code>google_maps_flutter</code>.</strong> The Home "Interactive Care Map" and Location screen are styled illustrations. A gradient card with pins costs an hour; a real map SDK costs two days and an API key</td>
+</tr>
+<tr>
+<td><strong>Location permissions</strong></td>
+<td><code>geolocator</code> + platform permission config can eat a day</td>
+<td>Ship "Enter Location Manually" as the working path; wire real GPS only if Thursday finishes early</td>
+</tr>
+<tr>
+<td><strong>Deriving distances</strong></td>
+<td>"0.8 km", "14 min" appear everywhere</td>
+<td>Store <code>distanceKm</code> on the seeded facility docs. Don't compute geodesics</td>
+</tr>
+<tr>
+<td><strong><code>google_sign_in</code> v7</strong></td>
+<td>Breaking redesign vs every tutorial</td>
+<td>Igihozo reads the package's own migration guide (already flagged)</td>
+</tr>
+<tr>
+<td><strong>Seeded data read as real data</strong></td>
+<td>The designs name real facilities and insurers</td>
+<td>Label it in <em>Known Limitations</em>: "facility records are seeded demo data for prototype evaluation; they are not live operational data"</td>
+</tr>
+<tr>
+<td><strong>The app states Rwandan law</strong></td>
+<td>The Emergency screen says <em>"Rwandan law mandates emergency trauma triage is provided unconditionally prior to insurance processing"</em>, and Sign-In says <em>"Rwanda accepts emergency care irrespective of provider"</em></td>
+<td><strong>These are legal claims.</strong> Either cite a source in the report's references, or soften to "emergency care is generally provided before billing is settled". An uncited legal claim is exactly the citation-mismatch risk that zeroes a section</td>
+</tr>
+<tr>
+<td><strong>8 screens, 5 days</strong></td>
+<td>Detail per screen is high</td>
+<td>Two per person is the ceiling. If Friday slips, cut <strong>first-aid guides</strong> first (they're static content), then the map card</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Definition of done — every screen</h2>
+<ol>
+<li>Runs on the <strong>TECNO</strong>, not Chrome.</li>
+<li><code>flutter analyze</code> → 0 issues.</li>
+<li>Loading <strong>and</strong> empty <strong>and</strong> error states exist.</li>
+<li>Colours come from <code>app_theme.dart</code>.</li>
+<li>A test where a test makes sense.</li>
+<li>Committed on <code>feat/&lt;name&gt;/&lt;thing&gt;</code>, PR'd into <code>dev</code>, reviewed.</li>
+</ol>
+</body></html>

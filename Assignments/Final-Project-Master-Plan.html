@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Final Project — Mobile App Build (Flutter + Firebase)</title>
+<style>
+:root{
+  --ink:#16202b; --muted:#5a6b7b; --line:#dbe3ea; --soft:#f6f8fa;
+  --accent:#0b6b5f; --accent-soft:#e6f2f0; --warn:#a8410d; --warn-soft:#fdf1e7;
+  --hi:#8a1c1c; --hi-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.62; max-width:920px; margin:0 auto;
+  padding:56px 40px 96px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.05em; line-height:1.2; margin:0 0 .15em; letter-spacing:-.02em}
+h1+h2{border:0; margin-top:.1em; color:var(--muted); font-weight:600; font-size:1.06em; padding:0}
+h1+h2+h3{border:0;margin-top:.6em}
+h2{
+  font-size:1.42em; margin:2.2em 0 .7em; padding-top:.55em;
+  border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.12em; margin:1.9em 0 .5em; color:var(--accent)}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--accent)}
+strong{color:#0d1720}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+/* tables */
+table{border-collapse:collapse; width:100%; margin:1.1em 0 1.5em; font-size:.92em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.95em}
+tbody tr:nth-child(even){background:#fbfcfd}
+/* blockquotes */
+blockquote{
+  margin:1.3em 0; padding:14px 20px; border-left:4px solid var(--accent);
+  background:var(--accent-soft); border-radius:0 6px 6px 0;
+}
+blockquote p{margin:.35em 0}
+blockquote h3{margin-top:0; color:var(--accent)}
+/* code */
+code{
+  background:#eef2f5; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+pre{background:#f4f7f9; border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto}
+pre code{background:none; padding:0; font-size:.86em; line-height:1.5}
+/* task lists */
+ul li{margin:.3em 0}
+input[type=checkbox]{margin-right:7px}
+/* print */
+@page{size:A4; margin:16mm 14mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.4pt; line-height:1.5}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>Final Project — Mobile App Build (Flutter + Firebase)</h1>
+<h2>Master Plan · Team of 5 · Robert · Deborah · Elie · David · Igihozo</h2>
+<p><strong>Replanned Monday 2 November 2026, 20:13.</strong><br />
+<strong>Deadline: Monday 23 November 2026.</strong><br />
+<strong>Runway: 21 days. Nothing has been built yet.</strong></p>
+<p>The earlier 8-week version of this plan assumed a start in late September. That<br />
+is gone. This is the real plan.</p>
+<hr />
+<h2>1. The honest position</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days to deadline</td>
+<td><strong>21</strong></td>
+</tr>
+<tr>
+<td>Working days</td>
+<td><strong>15</strong> (3 weekends included)</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>5 students, all carrying other end-of-semester assignments</td>
+</tr>
+<tr>
+<td>Code written so far</td>
+<td><strong>none</strong> — no Flutter project, no Firebase project</td>
+</tr>
+</tbody>
+</table>
+<p>This is achievable. It is <strong>not</strong> achievable if we try to implement every screen<br />
+from the Part 1 Figma.</p>
+<h3>The single most important decision: scope</h3>
+<p>Read the Part 2 brief carefully — it says <em>"Implement your Figma prototype in<br />
+Flutter, maintaining visual consistency"</em>. <strong>It does not specify a screen count.</strong><br />
+The "10+ screens" requirement belonged to Part 1's rubric, not this one.</p>
+<p>So we implement <strong>the primary flow end-to-end and properly</strong>, and we are honest<br />
+in the report's <em>Known Limitations</em> about what we did not build. A tight, working,<br />
+tested, well-documented app scores better than ten half-wired screens.</p>
+<p><strong>Target scope — 7 screens, all real:</strong></p>
+<ol>
+<li><strong>Register</strong> — email/password + Google</li>
+<li><strong>Login</strong> — email/password + Google</li>
+<li><strong>Discovery</strong> — list of facilities, search, filter by accepted insurance</li>
+<li><strong>Facility detail</strong> — opening hours, accepted plans, stock status</li>
+<li><strong>Emergency</strong> — emergency numbers, nearest open facilities</li>
+<li><strong>Submit report</strong> — create / edit / delete a stock or availability report (CRUD)</li>
+<li><strong>Profile</strong> — view and edit your own details (CRUD), logout</li>
+</ol>
+<p><strong>Explicitly out of scope</strong> (state it in Known Limitations): admin back-office,<br />
+push notifications, offline caching, maps/navigation, in-app payments, chat.</p>
+<p>If we finish early, we add screens. We do <strong>not</strong> start with a wider scope and<br />
+hope to cut later — that is how Part 1 lost its competitor analysis.</p>
+<hr />
+<h2>2. What went wrong in Part 1, and the rule that fixes it</h2>
+<table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interviews scheduled <strong>last</strong></td>
+<td>Everything downstream gated on them; they landed in the final hours</td>
+</tr>
+<tr>
+<td>Competitor analysis never started</td>
+<td>3 points gone outright</td>
+</tr>
+<tr>
+<td>Work concentrated on one person</td>
+<td>A solo fallback had to be written for the final day</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Root cause: sequencing.</strong> The riskiest, most environment-dependent task was<br />
+left until the end.</p>
+<p><strong>The rule for Part 2:</strong></p>
+<blockquote>
+<p>The thing most likely to fail, and most dependent on the environment or other<br />
+people, gets done <strong>first</strong> — before anything that depends on it, and before<br />
+anything comfortable.</p>
+</blockquote>
+<p>Here that is <strong>getting a Flutter app running on a real phone</strong>. Not the Figma<br />
+screens, not the BLoC structure — the "does the Android toolchain work on this<br />
+laptop" question. If it's broken, it must break on <strong>day 2</strong>, not day 18.</p>
+<hr />
+<h2>3. The two ways this scores zero</h2>
+<table>
+<thead>
+<tr>
+<th>Trap</th>
+<th>What the brief says</th>
+<th>Countermeasure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Running it as a web build</strong></td>
+<td>"Web, desktop, and Chrome builds will receive zero."</td>
+<td>Never <code>flutter run -d chrome</code>. Gate G0 proves a <strong>mobile</strong> build on day 2</td>
+</tr>
+<tr>
+<td><strong>No contribution tracker</strong></td>
+<td>"Failure to submit the completed contribution tracker will result in the group assignment not being graded."</td>
+<td>Owned by Robert, filled <strong>as we go</strong>, submitted Thu 19 Nov</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Gates and dates</h2>
+<p>Nobody starts work behind a closed gate. Dates are real.</p>
+<pre><code>G0  MOBILE BUILD PROVEN      TUE 3 - WED 4 NOV      Robert      BLOCKING
+    flutter create; runs on a real Android device or emulator;
+    repo + branches created; Firebase project created with SHA-1.
+    Nothing else starts until a hello-world app is on a phone screen.
+
+G1  ARCHITECTURE LOCKED      THU 5 - FRI 6 NOV      Robert + David
+    ERD drafted. Clean-Architecture folders. Cubit chosen and proven
+    on ONE screen. Branch naming agreed. Everyone reads CONTRIBUTING.md.
+
+G2  FIREBASE LIVE            THU 5 - SAT 7 NOV      Igihozo + David
+    Firestore collections match the ERD; security rules committed;
+    denial path tested with a second account; sample data seeded.
+
+G3  AUTH END-TO-END          SAT 7 - SUN 8 NOV      Igihozo     BLOCKING
+    Register, login, logout. Email/password AND Google. On a phone.
+
+=== WEEK 1 EXIT (Sun 8 Nov): a user can register, log in, log out, and see
+    one real Firestore-backed screen on a phone. ===
+
+G4  FEATURE COMPLETE         FRI 13 NOV             All         FREEZE
+    All 7 target screens implemented. CRUD working through the UI.
+    After this: fixes only. No new features, no new screens.
+
+G5  QUALITY GATE             SAT 14 - SUN 15 NOV    Elie
+    flutter analyze = 0 issues. dart format run. All tests pass.
+    Mobile build green on a clean run.
+
+G6  SUBMISSION PACK          MON 16 - THU 19 NOV    Robert      BLOCKING
+    Report PDF, demo video, contribution tracker, repo access verified.
+
+SUBMIT                        FRI 20 NOV            (3 days of buffer)
+DEADLINE                      MON 23 NOV
+</code></pre>
+<p><strong>Why the buffer matters:</strong> the demo video will need re-recording. Something<br />
+always breaks in editing. Week 3 has to absorb that, and the only way is to<br />
+submit on the Friday.</p>
+<hr />
+<h2>5. Roles</h2>
+<p>Each person owns a vertical slice they can finish and defend on camera.</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Owns</th>
+<th>Presents in video</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Robert</strong></td>
+<td>Architecture, Cubit/state management, integration, code review, <strong>report</strong>, <strong>demo video</strong>, <strong>contribution tracker</strong></td>
+<td>Architecture + state management + ERD↔Firestore walkthrough</td>
+</tr>
+<tr>
+<td><strong>David</strong></td>
+<td><strong>ERD</strong>, Firestore data layer, <strong>CRUD</strong> on reports and profile</td>
+<td>ERD ↔ Firestore, CRUD with live console</td>
+</tr>
+<tr>
+<td><strong>Igihozo</strong></td>
+<td><strong>Firebase setup</strong>, <strong>both auth methods</strong>, <strong>security rules</strong></td>
+<td>Both auth flows + rules denial demo</td>
+</tr>
+<tr>
+<td><strong>Deborah</strong></td>
+<td><strong>Discovery + facility detail</strong> screens; shared theme tokens</td>
+<td>Discovery: search, filter by cover, facility detail</td>
+</tr>
+<tr>
+<td><strong>Elie</strong></td>
+<td><strong>Emergency + submit-report</strong> screens; <strong>quality gate</strong> (tests, analyze, format)</td>
+<td>Emergency flow + <code>flutter test</code> / <code>flutter analyze</code> on camera</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule:</strong> each person writes the tests for their own layer. Elie owns the <em>gate</em>,<br />
+not all the tests. The brief requires at least one widget and one unit test — we<br />
+aim for one of each <strong>per person</strong>, because the report has a "testing performed<br />
+and results" section that a single token test will not fill.</p>
+<hr />
+<h2>6. Risk register</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Android toolchain / disk space on Robert's laptop</strong></td>
+<td><strong>High</strong> — C: ~30 GB free; Flutter + Android SDK + Gradle + emulator image can take 20–40 GB</td>
+<td>Blocks everything</td>
+<td>Check <code>df -h</code> on <strong>day 1</strong>. Strongly prefer a <strong>physical Android phone</strong> over the emulator: faster, less disk, and the brief wants mobile anyway. <code>flutter clean</code> between builds</td>
+</tr>
+<tr>
+<td>Scope creep — trying to build all Figma screens</td>
+<td><strong>High</strong> — it's the natural instinct</td>
+<td>Nothing finishes</td>
+<td>The 7-screen target above; freeze Fri 13 Nov; anything extra goes to Known Limitations</td>
+</tr>
+<tr>
+<td>Google Sign-In fails on Android</td>
+<td>High — the classic missing SHA-1</td>
+<td>Blocks G3</td>
+<td>Register debug <strong>and</strong> release SHA-1 in Firebase on day 2, before auth work begins</td>
+</tr>
+<tr>
+<td>Five devs, one repo, divergent structure</td>
+<td>High</td>
+<td>Days of merge pain</td>
+<td>G1 locks folders before anyone codes; Robert reviews every PR</td>
+</tr>
+<tr>
+<td><code>setState()</code> creeps in</td>
+<td>Medium — it's the reflex</td>
+<td>Explicit rubric breach</td>
+<td>Review checklist item; <code>grep -rn "setState(" lib/</code> before every merge</td>
+</tr>
+<tr>
+<td>Firestore rules left open</td>
+<td>Medium</td>
+<td>Rubric explicitly assesses this</td>
+<td>Igihozo owns rules; test a denied request with a second account</td>
+</tr>
+<tr>
+<td>Someone goes quiet</td>
+<td>Medium — happened in Part 1</td>
+<td>Tracker fails → not graded</td>
+<td>Monday stand-up, visible weekly deliverable. Escalate in week 2, not week 4</td>
+</tr>
+<tr>
+<td>Other assignments collide in week 3</td>
+<td>High</td>
+<td>Report/video rushed</td>
+<td>Technical work is <strong>front-loaded</strong> into weeks 1–2. Week 3 is docs, which can be done at night</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Cadence</h2>
+<ul>
+<li><strong>Daily, 10 minutes, 21:00:</strong> what I finished, what's next, what's blocked.<br />
+  Twenty-one days does not allow weekly-only syncs.</li>
+<li><strong>Every merge:</strong> PR into <code>dev</code>, reviewed by Robert, descriptive message.<br />
+  Commit daily — the git history is graded evidence of individual contribution.</li>
+<li><strong>No direct pushes to <code>main</code>.</strong> <code>main</code> is what we submit; it must always run.</li>
+<li><strong>The contribution tracker is updated weekly</strong>, not reconstructed at the end<br />
+  from git logs.</li>
+</ul>
+<hr />
+<h2>8. Definition of done — for every task</h2>
+<ol>
+<li>Runs on a <strong>mobile device or emulator</strong>, never Chrome.</li>
+<li><code>flutter analyze</code> reports <strong>zero</strong> issues.</li>
+<li><code>dart format</code> run.</li>
+<li>Test written where a test makes sense.</li>
+<li>Committed on a feature branch, merged into <code>dev</code> via a reviewed PR.</li>
+<li>Ticked on <code>Final-Project-REQUIREMENTS-CHECKLIST.md</code>.</li>
+</ol>
+<hr />
+<h2>9. The safety net</h2>
+<p>If everything goes wrong, what is the smallest thing we can still submit on<br />
+23 November and pass?</p>
+<p><strong>Minimum viable submission (must be true by Sun 8 Nov, then never regress):</strong><br />
+- App runs on a phone<br />
+- Both auth methods work<br />
+- One Firestore-backed screen with real data<br />
+- One create and one delete operation working<br />
+- One widget test + one unit test passing<br />
+- <code>flutter analyze</code> clean<br />
+- Report with ERD, security rules, testing, setup instructions<br />
+- Contribution tracker<br />
+- Demo video ≥10 minutes</p>
+<p>If that list is true, we cannot be failed for incompleteness — only marked down<br />
+for scope. Everything above it is upside.</p>
+<hr />
+<h2>Companion documents</h2>
+<ul>
+<li><strong><code>Final-Project-REQUIREMENTS-CHECKLIST.md</code></strong> — every checkable requirement,<br />
+  as a gate table. Tick it weekly; unticked rows are the grade.</li>
+<li><strong><code>Final-Project-Assignments.md</code></strong> — per-person tasks by date, with<br />
+  ready-to-send messages.</li>
+</ul>
+</body></html>

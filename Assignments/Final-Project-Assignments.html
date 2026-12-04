@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Final Project — Per-Person Assignments</title>
+<style>
+:root{
+  --ink:#16202b; --muted:#5a6b7b; --line:#dbe3ea; --soft:#f6f8fa;
+  --accent:#0b6b5f; --accent-soft:#e6f2f0; --warn:#a8410d; --warn-soft:#fdf1e7;
+  --hi:#8a1c1c; --hi-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.62; max-width:920px; margin:0 auto;
+  padding:56px 40px 96px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.05em; line-height:1.2; margin:0 0 .15em; letter-spacing:-.02em}
+h1+h2{border:0; margin-top:.1em; color:var(--muted); font-weight:600; font-size:1.06em; padding:0}
+h1+h2+h3{border:0;margin-top:.6em}
+h2{
+  font-size:1.42em; margin:2.2em 0 .7em; padding-top:.55em;
+  border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.12em; margin:1.9em 0 .5em; color:var(--accent)}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--accent)}
+strong{color:#0d1720}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+/* tables */
+table{border-collapse:collapse; width:100%; margin:1.1em 0 1.5em; font-size:.92em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.95em}
+tbody tr:nth-child(even){background:#fbfcfd}
+/* blockquotes */
+blockquote{
+  margin:1.3em 0; padding:14px 20px; border-left:4px solid var(--accent);
+  background:var(--accent-soft); border-radius:0 6px 6px 0;
+}
+blockquote p{margin:.35em 0}
+blockquote h3{margin-top:0; color:var(--accent)}
+/* code */
+code{
+  background:#eef2f5; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+pre{background:#f4f7f9; border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto}
+pre code{background:none; padding:0; font-size:.86em; line-height:1.5}
+/* task lists */
+ul li{margin:.3em 0}
+input[type=checkbox]{margin-right:7px}
+/* print */
+@page{size:A4; margin:16mm 14mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.4pt; line-height:1.5}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>Final Project — Per-Person Assignments</h1>
+<h2>Robert · Deborah · Elie · David · Igihozo</h2>
+<p><strong>Replanned Mon 2 Nov 2026. Deadline Mon 23 Nov. 21 days. Nothing built yet.</strong><br />
+<strong>Submit target: Fri 20 Nov.</strong></p>
+<p>Read <code>Final-Project-Master-Plan.md</code> first — gates and dates are there.<br />
+Target scope is <strong>7 screens</strong>, not the whole Figma. That decision is deliberate.</p>
+<hr />
+<h2>Day 1 — Tuesday 3 November</h2>
+<p>Most of the team can start <strong>without waiting</strong> for the repo. Only Robert's G0<br />
+blocks coding; everything else below runs in parallel.</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Robert</strong></td>
+<td><strong>G0:</strong> check <code>df -h</code>, <code>flutter create</code>, <code>flutter run</code> on a real Android device, <code>flutter build apk --debug</code>. Create the GitHub repo, <code>main</code> + <code>dev</code> branches, invite all four. Post a screenshot of the app on the phone</td>
+</tr>
+<tr>
+<td><strong>David</strong></td>
+<td><strong>Draft the ERD — on paper or in draw.io. No code needed.</strong> The brief requires the ERD to exist <em>before</em> implementation, so this starts now</td>
+</tr>
+<tr>
+<td><strong>Igihozo</strong></td>
+<td>Create the Firebase project, register the Android app, enable <strong>Email/Password</strong> and <strong>Google</strong> providers. SHA-1 comes once Robert's first build exists</td>
+</tr>
+<tr>
+<td><strong>Deborah</strong></td>
+<td><strong>Screen inventory</strong> from the Part 1 Figma: the 7 target screens, their states (loading / empty / error / populated), and the shared theme tokens (colours, type scale, spacing)</td>
+</tr>
+<tr>
+<td><strong>Elie</strong></td>
+<td>Write the test plan: what each widget test and unit test will cover. Set up the <code>test/</code> folder structure once the repo exists</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Week 1 — Tue 3 – Sun 8 Nov: gates</h2>
+<p><strong>Exit condition on Sunday:</strong> a user can register, log in, log out (both methods)<br />
+and see one real Firestore-backed screen — on a phone.</p>
+<h3>Robert</h3>
+<ul>
+<li>☐ <strong>G0</strong> (Tue 3): mobile build proven, repo created, branches, <code>CONTRIBUTING.md</code></li>
+<li>☐ Choose <strong>Cubit</strong> as the state management approach; write the one-line reason in the README</li>
+<li>☐ <strong>G1</strong> (Thu 5–Fri 6): Clean Architecture folders — <code>lib/core/</code>, <code>lib/features/&lt;feature&gt;/{data,domain,presentation}/</code></li>
+<li>☐ Prove the pattern with <strong>one</strong> screen reading from a Cubit — this is the template everyone copies</li>
+<li>☐ Review every PR; keep <code>main</code> green</li>
+</ul>
+<h3>David</h3>
+<ul>
+<li>☐ <strong>ERD complete by Thu 6</strong> — entities, attributes, relationships, PKs, FKs. Commit to <code>/docs/erd.png</code> <strong>with a date</strong> (that timestamp proves it preceded implementation)</li>
+<li>☐ Create Firestore collections matching the ERD (with Igihozo)</li>
+<li>☐ Seed 8–10 realistic facilities so screens have real data</li>
+<li>☐ Repository classes for reading facilities</li>
+</ul>
+<p>Minimum entities:</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Key attributes</th>
+<th>Relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>User</code></td>
+<td>uid (PK), email, displayName, authProvider, createdAt</td>
+<td>1—N <code>Report</code>, 1—N <code>Favourite</code></td>
+</tr>
+<tr>
+<td><code>Facility</code></td>
+<td>facilityId (PK), name, type, location, openingHours, isEmergencyReady</td>
+<td>1—N <code>StockItem</code>, 1—N <code>Report</code></td>
+</tr>
+<tr>
+<td><code>InsurancePlan</code></td>
+<td>planId (PK), name, provider</td>
+<td>N—N <code>Facility</code> via <code>FacilityAcceptance</code></td>
+</tr>
+<tr>
+<td><code>FacilityAcceptance</code></td>
+<td>facilityId (FK), planId (FK)</td>
+<td>join table — answers "does this take my cover?"</td>
+</tr>
+<tr>
+<td><code>StockItem</code></td>
+<td>stockId (PK), facilityId (FK), medicationName, inStock, updatedAt</td>
+<td>N—1 <code>Facility</code></td>
+</tr>
+<tr>
+<td><code>Report</code></td>
+<td>reportId (PK), userId (FK), facilityId (FK), content, createdAt, updatedAt</td>
+<td>N—1 <code>User</code>, N—1 <code>Facility</code></td>
+</tr>
+<tr>
+<td><code>Favourite</code></td>
+<td>userId (FK), facilityId (FK)</td>
+<td>join table</td>
+</tr>
+<tr>
+<td><code>EmergencyContact</code></td>
+<td>contactId (PK), label, number, category</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Igihozo</h3>
+<ul>
+<li>☐ Firebase project + Android app registered</li>
+<li>☐ <strong>Add debug AND release SHA-1</strong> — this is the single most common cause of Google Sign-In failing two days before submission</li>
+<li>☐ Both auth providers enabled</li>
+<li>☐ <strong>Security rules written and committed</strong> to <code>firebase/firestore.rules</code> — not only in the console:</li>
+</ul>
+<pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /facilities/{id} {
+      allow read: if request.auth != null;
+      allow write: if false;            // seeded via console only
+    }
+    match /facilities/{id}/{sub=**} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /reports/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    &amp;&amp; request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null
+                    &amp;&amp; resource.data.userId == request.auth.uid;
+    }
+    match /users/{uid} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}
+</code></pre>
+<ul>
+<li>☐ <strong>G3</strong> (Sat 7–Sun 8): register, login, logout — email/password <strong>and</strong> Google, on a phone</li>
+<li>☐ Test the denial path: sign in as user B, try to edit user A's report, confirm rejection. <strong>Screenshot it</strong> for the report</li>
+</ul>
+<h3>Deborah</h3>
+<ul>
+<li>☐ Screen inventory committed</li>
+<li>☐ <strong>Shared theme file</strong> <code>lib/core/theme/</code> — colours, text styles, spacing, radius, taken from Figma. One source of truth so five people produce a consistent app</li>
+<li>☐ <strong>Discovery</strong> and <strong>Facility detail</strong> screens as stateless widgets with mock data</li>
+<li>☐ Hand the theme to Elie so the emergency/report screens match</li>
+</ul>
+<h3>Elie</h3>
+<ul>
+<li>☐ Test harness in place: <strong>one passing widget test</strong> and <strong>one passing unit test</strong>, written while the app is still trivial — retrofitting tests onto a finished app is how teams run out of time</li>
+<li>☐ Add to <code>CONTRIBUTING.md</code>: tests pass and <code>flutter analyze</code> clean before merge</li>
+<li>☐ <strong>Emergency</strong> and <strong>Submit report</strong> screens as stateless widgets with mock data</li>
+</ul>
+<hr />
+<h2>Week 2 — Mon 9 – Sun 15 Nov: features</h2>
+<p>Everyone inside the locked scaffold. PRs into <code>dev</code>, reviewed by Robert.</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Robert</strong></td>
+<td>Wire Firestore into every screen; own the Cubit state flows; review all PRs; start the report skeleton</td>
+</tr>
+<tr>
+<td><strong>David</strong></td>
+<td><strong>Full CRUD</strong> on <code>Report</code> (create, read, update, delete) and on <code>Profile</code>; read layer for facilities and stock</td>
+</tr>
+<tr>
+<td><strong>Igihozo</strong></td>
+<td>Session persistence, auth error states (wrong password, cancelled Google flow), security rules hardened, denial screenshots captured</td>
+</tr>
+<tr>
+<td><strong>Deborah</strong></td>
+<td>Discovery: search, filter by accepted insurance, facility detail with hours + stock. Empty/loading/error states</td>
+</tr>
+<tr>
+<td><strong>Elie</strong></td>
+<td>Submit-report flow wired to David's CRUD; emergency screen with real numbers; tests for every new screen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⛔ FEATURE FREEZE — Friday 13 November.</strong><br />
+After this, fixes only. No new screens, no new features. Anything unfinished goes<br />
+into <em>Known Limitations</em>.</p>
+<p><strong>Quality gate, Sat 14 – Sun 15:</strong> <code>flutter analyze</code> = 0, <code>dart format</code>, full test<br />
+suite green, mobile build verified.</p>
+<hr />
+<h2>Week 3 — Mon 16 – Fri 20 Nov: submission pack</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mon 16</strong></td>
+<td>Robert</td>
+<td>Report: overview, functionalities, setup instructions, GitHub link, Known Limitations. <strong>Times New Roman 12pt body, 14pt headings</strong></td>
+</tr>
+<tr>
+<td><strong>Mon 16</strong></td>
+<td>David</td>
+<td>ERD section + ERD↔Firestore correspondence table</td>
+</tr>
+<tr>
+<td><strong>Mon 16</strong></td>
+<td>Igihozo</td>
+<td>Security rules section with the denial screenshots</td>
+</tr>
+<tr>
+<td><strong>Mon 16</strong></td>
+<td>Elie</td>
+<td>Testing section with real <code>flutter test</code> / <code>flutter analyze</code> output</td>
+</tr>
+<tr>
+<td><strong>Tue 17</strong></td>
+<td>Robert</td>
+<td>Assemble PDF; filename <strong><code>Group#_Final_Project_Submission.pdf</code></strong></td>
+</tr>
+<tr>
+<td><strong>Wed 18</strong></td>
+<td>All</td>
+<td><strong>Record demo video segments</strong> (2–3 min each, ~12 min total). Robert edits</td>
+</tr>
+<tr>
+<td><strong>Thu 19</strong></td>
+<td>Robert</td>
+<td>Contribution tracker completed; repo + video access tested in a private browser window</td>
+</tr>
+<tr>
+<td><strong>Thu 19</strong></td>
+<td>All</td>
+<td>Rehearse the five live-demo questions</td>
+</tr>
+<tr>
+<td><strong>Fri 20</strong></td>
+<td>Robert</td>
+<td><strong>SUBMIT</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Video segments</strong> — no team introductions, straight into the app:<br />
+- <strong>Igihozo</strong> — register by email, log in, log out, sign in with Google; then the rules-denial demo<br />
+- <strong>David</strong> — create a report in the app, show it in the Firestore console, edit it, delete it. Split screen<br />
+- <strong>Deborah</strong> — discovery: search, filter by cover, open a facility, check stock<br />
+- <strong>Elie</strong> — emergency screen, then run <code>flutter test</code> and <code>flutter analyze</code> on camera<br />
+- <strong>Robert</strong> — architecture and state management, then the ERD ↔ Firestore walkthrough</p>
+<hr />
+<h2>Ready-to-send messages</h2>
+<h3>To the group</h3>
+<blockquote>
+<p>Guys — quick reality check on the final project. <strong>Deadline is Mon 23 Nov. That's 21 days from today, and we have not written a single line of the app yet.</strong> We're submitting Fri 20 Nov, so that we have a buffer.</p>
+<p>One decision up front: we are <strong>not</strong> implementing the whole Figma. We're building <strong>7 screens</strong> properly — auth, discovery, facility detail, emergency, submit-report, profile. The brief doesn't specify a screen count; that was Part 1's rubric. A tight working app beats ten half-wired screens, and we list the rest under Known Limitations.</p>
+<p>Week 1 isn't screens — it's removing blockers. Robert proves the mobile build works on a phone <strong>tomorrow</strong>, then we lock the folder structure and the ERD before anyone writes features. That's the mistake we made with the interviews: we left the thing that could fail for last, and it failed.</p>
+<p>Two things score <strong>zero</strong> if we get them wrong: it must run as a <strong>mobile app</strong> (web/Chrome = zero), and the <strong>contribution tracker</strong> must be submitted (missing = not graded at all).</p>
+<p>Daily 10-minute check-in at 21:00. Bring: what I finished, what's next, what's blocked.</p>
+</blockquote>
+<h3>To David</h3>
+<blockquote>
+<p>David — <strong>ERD + Firestore + CRUD</strong>. Start the ERD <strong>today</strong>, on paper if you like — the brief requires it to exist <em>before</em> we create any collection, and the report has to show it did. I've put a starting entity list in <code>Final-Project-Assignments.md</code> (User, Facility, InsurancePlan, FacilityAcceptance, StockItem, Report, Favourite, EmergencyContact). You know the domain — you did three of the interviews. ERD committed to <code>/docs/erd.png</code> by <strong>Thu 6 Nov</strong>. You'll demo CRUD in the video with the Firebase console next to the app.</p>
+</blockquote>
+<h3>To Igihozo</h3>
+<blockquote>
+<p>Igihozo — <strong>Firebase + both auth methods + security rules</strong>. Create the Firebase project and register the Android app <strong>now</strong>, and add the debug <strong>and</strong> release <strong>SHA-1</strong> fingerprints as soon as Robert's first build exists — that's what usually breaks Google Sign-In two days before submission. Both providers on, rules committed as a file in the repo, and screenshot a second account being <strong>denied</strong> — the report needs that evidence. Auth working end-to-end by <strong>Sun 8 Nov</strong>.</p>
+</blockquote>
+<h3>To Deborah</h3>
+<blockquote>
+<p>Deborah — <strong>discovery + facility detail</strong>, plus the shared theme. Start with the screen inventory and the theme file from the Part 1 Figma so the rest of us don't drift visually. First two screens with mock data by <strong>Sun 8 Nov</strong> — no Firestore yet, that's David's layer, wired in week 2. Feature freeze is <strong>Fri 13 Nov</strong>, so plan to be done by then.</p>
+</blockquote>
+<h3>To Elie</h3>
+<blockquote>
+<p>Elie — <strong>emergency + submit-report screens, and you own the quality gate</strong>: <code>flutter analyze</code> at zero and the test suite green. Set up the test harness <strong>this week</strong> while the app is still small — one widget test and one unit test passing by Sunday. Retrofitting tests onto a finished app is how people run out of time. You'll also run <code>flutter test</code> on camera for the video.</p>
+</blockquote>
+<hr />
+<h2>Rules of engagement</h2>
+<ol>
+<li><strong>Never <code>flutter run -d chrome</code>.</strong> Mobile only, always.</li>
+<li><strong>No <code>setState()</code> for state management.</strong> Reviewers will grep for it.</li>
+<li><strong>No direct pushes to <code>main</code>.</strong> <code>main</code> must always build.</li>
+<li><strong>Descriptive commits</strong> — <code>feat(auth): add Google sign-in</code>, not <code>update</code>.</li>
+<li><strong>Every merge: <code>flutter analyze</code> clean, tests passing.</strong></li>
+<li><strong>Blocked? Say it at the 21:00 check-in</strong> — not the day before submission.</li>
+<li><strong>Contribution tracker updated weekly</strong>, not rebuilt from git logs at the end.</li>
+<li><strong>Feature freeze Friday 13 November.</strong> Unfinished work goes to Known Limitations, not into the build.</li>
+</ol>
+</body></html>

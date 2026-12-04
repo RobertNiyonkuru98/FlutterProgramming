@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Final Project Report — DRAFT</title>
+<style>
+:root{
+  --ink:#16202b; --muted:#5a6b7b; --line:#dbe3ea; --soft:#f6f8fa;
+  --accent:#0b6b5f; --accent-soft:#e6f2f0; --warn:#a8410d; --warn-soft:#fdf1e7;
+  --hi:#8a1c1c; --hi-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.62; max-width:920px; margin:0 auto;
+  padding:56px 40px 96px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.05em; line-height:1.2; margin:0 0 .15em; letter-spacing:-.02em}
+h1+h2{border:0; margin-top:.1em; color:var(--muted); font-weight:600; font-size:1.06em; padding:0}
+h1+h2+h3{border:0;margin-top:.6em}
+h2{
+  font-size:1.42em; margin:2.2em 0 .7em; padding-top:.55em;
+  border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.12em; margin:1.9em 0 .5em; color:var(--accent)}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--accent)}
+strong{color:#0d1720}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+/* tables */
+table{border-collapse:collapse; width:100%; margin:1.1em 0 1.5em; font-size:.92em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.95em}
+tbody tr:nth-child(even){background:#fbfcfd}
+/* blockquotes */
+blockquote{
+  margin:1.3em 0; padding:14px 20px; border-left:4px solid var(--accent);
+  background:var(--accent-soft); border-radius:0 6px 6px 0;
+}
+blockquote p{margin:.35em 0}
+blockquote h3{margin-top:0; color:var(--accent)}
+/* code */
+code{
+  background:#eef2f5; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+pre{background:#f4f7f9; border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto}
+pre code{background:none; padding:0; font-size:.86em; line-height:1.5}
+/* task lists */
+ul li{margin:.3em 0}
+input[type=checkbox]{margin-right:7px}
+/* print */
+@page{size:A4; margin:16mm 14mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.4pt; line-height:1.5}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>Final Project Report — DRAFT</h1>
+<h2>MediMatch: A Healthcare Access Companion for Rwanda</h2>
+<blockquote>
+<p><strong>How to use this:</strong> retype/paraphrase it in your own voice, as you normally do.<br />
+Every number and claim below is checked against the actual repository. Where<br />
+something does not exist yet, it is marked <strong>[PENDING]</strong> — do not fill those<br />
+with plausible text; wait for David and Igihozo.</p>
+<p><strong>Formatting (required by the brief):</strong> body Times New Roman 12 pt, headings<br />
+14 pt. File name <strong><code>Group#_Final_Project_Submission.pdf</code></strong>.</p>
+</blockquote>
+<hr />
+<h1>1. Project Overview and Implemented Functionalities</h1>
+<p>MediMatch is a Flutter mobile application that helps people in Rwanda find<br />
+healthcare they can actually use: a facility that accepts their insurance, is<br />
+open when they need it, and is close enough to reach. The project began as user<br />
+research into how students and residents experience healthcare, pharmacy and<br />
+emergency services in Kigali. That research produced a consistent finding —<br />
+people do not lack information about <em>where</em> facilities are; they lack a single<br />
+place that tells them whether a facility will take their cover, whether it is<br />
+open, and what to do when it is not.</p>
+<p>The application is built with Flutter and Firebase, runs as an Android mobile<br />
+app, and follows a feature-first Clean Architecture with Cubit state management.</p>
+<h2>1.1 Implemented functionality</h2>
+<p><strong>Authentication.</strong> Users can register and sign in using two independent<br />
+methods: email and password, or a phone number, and additionally by Google<br />
+Sign-In. Registration, sign-in and sign-out are all implemented, and the<br />
+signed-in session persists across restarts. This satisfies the requirement for<br />
+at least two authentication methods and for registration, login and logout.</p>
+<p><strong>Onboarding.</strong> A first-run onboarding sequence introduces the product and<br />
+explains the location permission, with a manual location entry available for<br />
+users who decline the permission.</p>
+<p><strong>Insurance selection.</strong> After authentication the user chooses their health<br />
+insurance scheme from seven options representing the Rwandan market: RSSB<br />
+(RAMA), MMI, Britam, Sanlam, Radiant, other international providers, and cash<br />
+payment. The list is searchable, the recommended scheme is labelled, and the<br />
+selection is persisted to Cloud Firestore against the user's account.</p>
+<p><strong>Facility discovery.</strong> A Home tab lists nearby facilities and a Search tab<br />
+provides text search together with filtering by accepted insurance scheme.<br />
+Both tabs share a single state object, so a filter applied in one is still<br />
+applied in the other.</p>
+<p><strong>Emergency access.</strong> An SOS tab presents Rwanda's national emergency numbers —<br />
+112 for ambulance and police, 111 for fire and rescue, and 3512 for the Isange<br />
+One Stop Centre — with one-tap dialling.</p>
+<p><strong>Profile management.</strong> The Profile tab displays the signed-in identity, reads<br />
+the user's saved insurance scheme back from Firestore, allows that scheme to be<br />
+removed, and provides logout.</p>
+<h2>1.2 Architecture</h2>
+<p>The codebase is organised by feature rather than by file type. Each feature owns<br />
+its own layers:</p>
+<pre><code>lib/
+  core/
+    theme/        design tokens and ThemeData
+    router/       the four-tab application shell
+  features/
+    insurance/
+      domain/         entities (InsurancePlan)
+      presentation/   Cubit, state, screen
+    facilities/
+      domain/         entities (Facility)
+      presentation/   Cubit, state, screens
+    emergency/
+    profile/
+  main.dart
+</code></pre>
+<p>Presentation depends on domain; domain has no knowledge of Flutter or Firebase.<br />
+No application file sits directly in <code>lib/</code> other than <code>main.dart</code>.</p>
+<p>State management uses <strong>Cubit</strong> from the <code>flutter_bloc</code> package. Each feature<br />
+owns one Cubit, so contributors work on separate state classes and do not<br />
+conflict, and every state transition can be tested without pumping a widget.<br />
+<code>setState</code> is used only for two purely local concerns — the selected index of<br />
+the bottom navigation bar, and form loading flags — and never as the<br />
+application's state-management approach.</p>
+<p>The authentication screens were implemented earliest in the project and currently<br />
+live under <code>lib/screen/</code>; they are functional and in the process of being migrated<br />
+into the feature-first structure used by every later feature.</p>
+<hr />
+<h1>2. GitHub Repository</h1>
+<p>The complete source is available at:</p>
+<pre><code>https://github.com/RobertNiyonkuru98/pharma_finder
+</code></pre>
+<p><strong>[PENDING — before submission]</strong> Confirm a reviewer can open this link in a<br />
+private browser window while logged out. If the repository is private, either<br />
+make it public or add the reviewer accounts; a repository that cannot be opened<br />
+is a submission failure, not a deduction.</p>
+<p>The development history shows work on feature branches (<code>igihozo</code>, <code>dev</code>) merged<br />
+through pull requests, with descriptive commit messages recording each change.</p>
+<hr />
+<h1>3. Setup Instructions</h1>
+<h2>3.1 Prerequisites</h2>
+<ul>
+<li>Flutter SDK (Dart 3.7 or later)</li>
+<li>Android Studio, or the Android SDK plus platform tools</li>
+<li>A physical Android device with USB debugging enabled, or an Android emulator</li>
+<li>A Firebase project with an Android app registered</li>
+</ul>
+<h2>3.2 Steps</h2>
+<pre><code class="language-bash"># 1. Clone the repository
+git clone https://github.com/RobertNiyonkuru98/pharma_finder.git
+cd pharma_finder
+
+# 2. Fetch dependencies
+flutter pub get
+
+# 3. Supply the Firebase Android configuration
+#    Place google-services.json in android/app/
+#    (This file is deliberately excluded from version control.)
+
+# 4. Confirm a mobile device is attached - the app must run as a mobile app
+flutter devices
+
+# 5. Run
+flutter run -d &lt;device-id&gt;
+
+# 6. Build a release artefact
+flutter build apk
+</code></pre>
+<h2>3.3 Quality checks</h2>
+<pre><code class="language-bash">flutter analyze                      # must report no issues
+dart format --set-exit-if-changed .  # must report 0 changed
+flutter test                         # must report all tests passing
+</code></pre>
+<hr />
+<h1>4. Entity-Relationship Diagram and Database Architecture</h1>
+<p><img alt="ERD" src="doc/pharma_finder.jpg" /></p>
+<p>The database is designed as a document store in Cloud Firestore, across seven<br />
+entities. The diagram above is the authoritative version; what follows explains<br />
+the design decisions behind it and states honestly which parts are implemented.</p>
+<h2>4.1 Entities</h2>
+<p><strong>users</strong> — one document per account, keyed by the Firebase Authentication uid.<br />
+It holds identity (name, phone, email), medical context (bloodType, allergies),<br />
+an emergency next of kin (nextOfKinName, nextOfKinPhone), and location<br />
+preferences (homeArea, searchRadiusKm).</p>
+<p><strong>facilities</strong> — pharmacies, clinics and hospitals. Name, type, area, address,<br />
+coordinates (lat, lng), opening and closing times, spoken languages, phone,<br />
+rating, whether it is an emergency facility, its trauma level, and<br />
+<code>acceptedPlansId</code>, the insurance schemes it accepts.</p>
+<p><strong>insurance_plans</strong> — the scheme catalogue: name, provider, category.</p>
+<p><strong>user_insurance</strong> — which scheme a user holds: memberPolicyId, validThrough,<br />
+isPrimary.</p>
+<p><strong>favourites</strong> — a junction between users and facilities keyed by userId plus<br />
+facilityId.</p>
+<p><strong>emergency_contacts</strong> — the national emergency numbers: label, number, category.</p>
+<p><strong>first_aid_guides</strong> — offline first-aid instructions: title, priority, steps.</p>
+<h2>4.2 Relationships</h2>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Cardinality</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>users</td>
+<td>favourites</td>
+<td>1:N</td>
+<td>a user saves many facilities</td>
+</tr>
+<tr>
+<td>facilities</td>
+<td>favourites</td>
+<td>1:N</td>
+<td>a facility is saved by many users</td>
+</tr>
+<tr>
+<td>users</td>
+<td>user_insurance</td>
+<td>1:1</td>
+<td>a user holds a scheme</td>
+</tr>
+<tr>
+<td>insurance_plans</td>
+<td>user_insurance</td>
+<td>1:N</td>
+<td>a scheme is held by many users</td>
+</tr>
+<tr>
+<td>facilities</td>
+<td>insurance_plans</td>
+<td>N:M</td>
+<td>a facility accepts several schemes (acceptedPlansId[])</td>
+</tr>
+<tr>
+<td>users</td>
+<td>facilities</td>
+<td>1:N</td>
+<td>a user searches within a radius of facilities</td>
+</tr>
+</tbody>
+</table>
+<h2>4.3 Why the schema is shaped this way</h2>
+<p><strong>Documents are keyed by the Auth uid.</strong> Using the uid as the <code>users</code> document<br />
+ID means a security rule can verify ownership with a single comparison instead of<br />
+a query, and it makes the user document impossible to orphan.</p>
+<p><strong>Favourites is a junction entity, not an array.</strong> A user can save many<br />
+facilities and a facility can be saved by many users — a many-to-many<br />
+relationship. Modelling it as <code>userId + facilityId</code> documents means a save and an<br />
+unsave are single document writes, and neither side has to be updated when the<br />
+other changes.</p>
+<p><strong>Insurance acceptance is denormalised deliberately.</strong> <code>acceptedPlansId</code> on the<br />
+facility holds the schemes it takes. Reading a facility is the app's most<br />
+frequent operation, so the accepted schemes are returned with it in one read<br />
+rather than requiring a join across a junction collection. The trade-off is that<br />
+changing a scheme's acceptance requires updating the facility document.</p>
+<p><strong>Emergency content is separated from live data.</strong> <code>emergency_contacts</code> and<br />
+<code>first_aid_guides</code> change rarely and must be readable when offline, so they are<br />
+kept apart from the volatile collections.</p>
+<h2>4.4 Implemented versus designed</h2>
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td><strong>implemented</strong> — profile and insurance selection, with create, read, update and delete exercised from the UI</td>
+</tr>
+<tr>
+<td><code>facilities</code></td>
+<td>designed, currently served from a local sample dataset in the app</td>
+</tr>
+<tr>
+<td><code>insurance_plans</code></td>
+<td>designed, currently a constant in the app</td>
+</tr>
+<tr>
+<td><code>user_insurance</code></td>
+<td>designed, not yet implemented</td>
+</tr>
+<tr>
+<td><code>favourites</code></td>
+<td>designed, not yet implemented</td>
+</tr>
+<tr>
+<td><code>emergency_contacts</code></td>
+<td>designed, currently hardcoded in the SOS screen</td>
+</tr>
+<tr>
+<td><code>first_aid_guides</code></td>
+<td>designed, not yet implemented</td>
+</tr>
+</tbody>
+</table>
+<h2>4.5 Three modelling points to settle before submission</h2>
+<ol>
+<li><strong><code>acceptedPlansId</code> is drawn as a primary key but is an <code>array</code>.</strong> An array<br />
+   cannot be a key. Describe it as a denormalised reference list, or promote it<br />
+   to a <code>facility_acceptance</code> junction collection. The diagram should say which.</li>
+<li><strong><code>user_insurance</code> is drawn as 1:1 but keyed by <code>userId + planId</code>.</strong> A<br />
+   composite key permits several rows per user — a 1:N relationship. Either keep<br />
+   the composite key and relabel the relationship, or keep 1:1 and key the<br />
+   document by <code>userId</code> alone. The current drawing is internally inconsistent,<br />
+   and a reviewer comparing the diagram against the rules will notice.</li>
+<li><strong><code>openAt</code> / <code>closeAt</code> are strings.</strong> That cannot express "closed Sundays" or<br />
+   split shifts, which the search filters imply. Either document the limitation<br />
+   in Known Limitations or store structured hours.</li>
+</ol>
+<h1>5. Firebase Security Rules and Data Protection</h1>
+<p><strong>[PENDING — Igihozo / David]</strong></p>
+<p><strong>As of this draft, no <code>firestore.rules</code> file exists in the repository.</strong> Do not<br />
+submit this section describing rules that are not deployed; a reviewer can open<br />
+the console and check.</p>
+<p>When the rules exist, this section should explain, in prose:</p>
+<ol>
+<li>That Firestore denies all access by default, and access is granted per<br />
+   collection rather than globally.</li>
+<li>That <code>users/{uid}</code> documents are readable and writable only by the<br />
+   authenticated owner, enforced with <code>request.auth.uid == uid</code>, so one user<br />
+   cannot read or alter another's profile or insurance choice.</li>
+<li>That <code>facilities</code> and <code>insurance_plans</code> are read-only to signed-in users and<br />
+   writable only from the console or an admin context, so client code cannot<br />
+   invent or delete a facility.</li>
+<li>That data shape is validated on write — for example that a new document<br />
+   carries the expected required fields and that <code>updatedAt</code> is set by the<br />
+   server, not the client.</li>
+<li>That the rules were tested by signing in as a second account and confirming<br />
+   an unauthorised write is rejected, with a screenshot as evidence.</li>
+</ol>
+<hr />
+<h1>6. Testing Performed and Results</h1>
+<p>Testing combined unit tests of business logic with widget tests of the interface.<br />
+The suite contains <strong>20 tests — 14 unit and 6 widget — and all pass.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test file</th>
+<th>Type</th>
+<th>Count</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test/facilities_cubit_test.dart</code></td>
+<td>Unit</td>
+<td>6</td>
+<td>Initial/loading/loaded states, load, search by name, empty result, insurance filter, filter reset</td>
+</tr>
+<tr>
+<td><code>test/insurance_cubit_test.dart</code></td>
+<td>Unit</td>
+<td>8</td>
+<td>Default scheme set, selection enabling submission, recommended badge, search by name and by category, no-match result, search reset, submission blocked without a selection</td>
+</tr>
+<tr>
+<td><code>test/insurance_screen_test.dart</code></td>
+<td>Widget</td>
+<td>4</td>
+<td>Screen renders all schemes, Continue starts disabled, selecting enables it, search filters the list, empty state renders</td>
+</tr>
+<tr>
+<td><code>test/widget_test.dart</code></td>
+<td>Widget</td>
+<td>2</td>
+<td>Loading spinner then facility list, out-of-stock indicator renders</td>
+</tr>
+</tbody>
+</table>
+<p>Results:</p>
+<pre><code>flutter analyze                      -&gt; No issues found!
+dart format --set-exit-if-changed .  -&gt; 0 changed
+flutter test                         -&gt; 20 tests, all passed
+</code></pre>
+<p>Two notes worth stating in the report, because they demonstrate engineering<br />
+judgement rather than just tool output:</p>
+<ul>
+<li>The widget tests deliberately pump the <strong>screen with its Cubit injected</strong><br />
+  rather than the whole application. The application root initialises Firebase<br />
+  and requests location permissions, both of which require platform channels and<br />
+  would make the tests depend on a device. Testing the screen in isolation keeps<br />
+  the suite deterministic.</li>
+<li>The widget tests are also the project's layout check: a <code>RenderFlex</code> overflow<br />
+  throws inside a widget test, so these tests catch visual defects that would<br />
+  otherwise appear only on a physical device during a demonstration.</li>
+</ul>
+<p>Manual verification on hardware: the application was built and run on an Android<br />
+device (TECNO KI5k, Android 12 / API 31).</p>
+<hr />
+<h1>7. Known Limitations and Future Work</h1>
+<h2>7.1 Known limitations</h2>
+<p><strong>Facility data is currently local sample data.</strong> The facility list and search<br />
+operate over a dataset compiled into the application, not a live Firestore<br />
+collection. The Firestore integration itself is implemented and is exercised by<br />
+the insurance and profile features; the facility repository is the next<br />
+integration step. This is a deliberate sequencing decision under a fixed<br />
+deadline: the navigation, state management and UI were completed and tested<br />
+first, so that connecting the data source is a change in one layer rather than a<br />
+change across the app.</p>
+<p><strong>The map is illustrative, not navigational.</strong> The prototype shows a styled map<br />
+card; live mapping and turn-by-turn directions are not implemented, and no<br />
+mapping SDK is integrated.</p>
+<p><strong>Security rules must be confirmed as deployed.</strong> See section 5. The data model<br />
+assumes owner-scoped access; the rules file and the demonstration of a rejected<br />
+write are outstanding items.</p>
+<p><strong>Emergency dialling depends on the device.</strong> The SOS tab opens the platform<br />
+dialer with the correct number. On a device without telephony, or in an<br />
+emulator without a dialer, the call cannot be placed.</p>
+<p><strong>Four screens are functionally complete but visually simplified.</strong> Home,<br />
+Search, SOS and Profile work and are navigable, but do not yet reproduce the<br />
+visual detail of the Figma prototype — the policy card, the illustrated care<br />
+map, the trauma-centre list and the profile controls. The remaining work here is<br />
+styling, not behaviour.</p>
+<p><strong>Single-platform verification.</strong> The application was verified on Android. iOS<br />
+builds are configured but were not tested on hardware.</p>
+<p><strong>No offline caching or push notifications.</strong> The application requires<br />
+connectivity for authentication and for reading and writing user data.</p>
+<h2>7.2 Future work</h2>
+<ul>
+<li>Implement the Firestore facility repository and seed it with verified facility<br />
+  records, replacing the local sample dataset.</li>
+<li>Publish and enforce the security rules described in section 5, with a test for<br />
+  each collection's denial path.</li>
+<li>Integrate live mapping and compute distance and travel time from the device's<br />
+  position rather than storing it.</li>
+<li>Build a verified insurance-acceptance database per facility, which is the<br />
+  single most requested piece of information in the user research.</li>
+<li>Add push notifications for duty rosters and stock updates, and offline caching<br />
+  of emergency numbers and first-aid guidance so the SOS tab works without<br />
+  connectivity.</li>
+<li>Localise the interface into English, French and Kinyarwanda, as indicated in<br />
+  the prototype.</li>
+<li>Add an administrative interface for facilities to maintain their own hours,<br />
+  accepted schemes and stock.</li>
+</ul>
+<hr />
+<h1>Before you submit — checklist</h1>
+<ul>
+<li>☐ Every <strong>[PENDING]</strong> replaced with real content, or the claim removed</li>
+<li>☐ ERD image embedded and each entity mapped to its Firestore collection</li>
+<li>☐ <code>firestore.rules</code> committed and described</li>
+<li>☐ Repository link opens in a private window, logged out</li>
+<li>☐ Video link opens the same way</li>
+<li>☐ Body Times New Roman 12 pt, headings 14 pt</li>
+<li>☐ File named <code>Group#_Final_Project_Submission.pdf</code></li>
+<li>☐ Contribution tracker completed and attached</li>
+<li>☐ Numbers in section 6 still true (<code>flutter test</code> count, <code>flutter analyze</code>)</li>
+</ul>
+</body></html>

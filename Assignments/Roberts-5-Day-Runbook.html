@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Robert — 5-Day Runbook</title>
+<style>
+:root{
+  --ink:#16202b; --muted:#5a6b7b; --line:#dbe3ea; --soft:#f6f8fa;
+  --accent:#0b6b5f; --accent-soft:#e6f2f0; --warn:#a8410d; --warn-soft:#fdf1e7;
+  --hi:#8a1c1c; --hi-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.62; max-width:920px; margin:0 auto;
+  padding:56px 40px 96px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.05em; line-height:1.2; margin:0 0 .15em; letter-spacing:-.02em}
+h1+h2{border:0; margin-top:.1em; color:var(--muted); font-weight:600; font-size:1.06em; padding:0}
+h1+h2+h3{border:0;margin-top:.6em}
+h2{
+  font-size:1.42em; margin:2.2em 0 .7em; padding-top:.55em;
+  border-top:2px solid var(--line); letter-spacing:-.01em;
+}
+h3{font-size:1.12em; margin:1.9em 0 .5em; color:var(--accent)}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--accent)}
+strong{color:#0d1720}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+/* tables */
+table{border-collapse:collapse; width:100%; margin:1.1em 0 1.5em; font-size:.92em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.95em}
+tbody tr:nth-child(even){background:#fbfcfd}
+/* blockquotes */
+blockquote{
+  margin:1.3em 0; padding:14px 20px; border-left:4px solid var(--accent);
+  background:var(--accent-soft); border-radius:0 6px 6px 0;
+}
+blockquote p{margin:.35em 0}
+blockquote h3{margin-top:0; color:var(--accent)}
+/* code */
+code{
+  background:#eef2f5; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+pre{background:#f4f7f9; border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto}
+pre code{background:none; padding:0; font-size:.86em; line-height:1.5}
+/* task lists */
+ul li{margin:.3em 0}
+input[type=checkbox]{margin-right:7px}
+/* print */
+@page{size:A4; margin:16mm 14mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.4pt; line-height:1.5}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>Robert — 5-Day Runbook</h1>
+<h2>MediMatch · Wednesday 18 Nov 21:40 → submit Sunday 22 Nov</h2>
+<p><strong>The whole project, in the order you do it, with what you hand over.</strong><br />
+You are the integrator and you carry three screens. Nothing here needs a meeting.</p>
+<blockquote>
+<p>Supersedes <code>Roberts-Unblocking-Runbook.md</code> (built for a 21-day runway that no<br />
+longer exists).</p>
+</blockquote>
+<hr />
+<h2>Where you actually are</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days left</td>
+<td><strong>5</strong> (4 weekdays)</td>
+</tr>
+<tr>
+<td>Deadline</td>
+<td>Mon 23 Nov 23:59</td>
+</tr>
+<tr>
+<td><strong>You submit</strong></td>
+<td><strong>Sun 22 Nov</strong> — Monday is buffer, not working time</td>
+</tr>
+<tr>
+<td>Built so far</td>
+<td>scaffold, 21 folders, Cubit template, 8 tests, analyze clean, APK builds, phone attached</td>
+</tr>
+<tr>
+<td>Still to build</td>
+<td>auth, Firestore, CRUD, <strong>6 of 8 screens</strong>, report, video, tracker</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Already banked</strong> — do not rebuild: widget test, unit test, <code>flutter analyze</code> clean,<br />
+<code>dart format</code> clean, mobile build on the TECNO, SHA-1 extracted.</p>
+<hr />
+<h2>TONIGHT — Wednesday 18 Nov (you have ~2 hours)</h2>
+<p>Do these in this order. The first one is 2 minutes and unblocks the rename<br />
+question permanently.</p>
+<h3>1. Fix the display name (2 min)</h3>
+<pre><code class="language-bash">cd &quot;/c/Users/Richter Richard NAHO/TonyRobert98/pharma_finder&quot;
+sed -i 's/android:label=&quot;pharma_finder&quot;/android:label=&quot;MediMatch&quot;/' \
+  android/app/src/main/AndroidManifest.xml
+grep android:label android/app/src/main/AndroidManifest.xml
+</code></pre>
+<p>That's the name reviewers see on the phone and in the video. <strong>Do not touch<br />
+<code>applicationId</code></strong> — it would invalidate Igihozo's Firebase registration.</p>
+<h3>2. Confirm the app on the phone (10 min)</h3>
+<pre><code class="language-bash">flutter run -d 105453738T143281
+</code></pre>
+<p>The MediMatch-labelled app must appear on the TECNO. <code>q</code> to quit.</p>
+<h3>3. Build the shared shell (60 min) ← the thing everyone hangs off</h3>
+<p>Four screens live inside this. Build it before any screen work, or four people<br />
+will each invent their own navigation and you'll spend Friday reconciling them.</p>
+<p><code>lib/core/router/app_shell.dart</code>:</p>
+<pre><code class="language-dart">import 'package:flutter/material.dart';
+import '../../features/facilities/presentation/screens/facilities_screen.dart';
+
+class AppShell extends StatefulWidget {
+  const AppShell({super.key});
+  @override
+  State&lt;AppShell&gt; createState() =&gt; _AppShellState();
+}
+
+class _AppShellState extends State&lt;AppShell&gt; {
+  int _index = 0;
+
+  static const _tabs = [
+    _Tab('Home', Icons.home_outlined, Icons.home),
+    _Tab('Search', Icons.search, Icons.search),
+    _Tab('SOS', Icons.emergency_outlined, Icons.emergency),
+    _Tab('Profile', Icons.person_outline, Icons.person),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: const [
+          FacilitiesScreen(),      // Home  — Deborah
+          FacilitiesScreen(),      // Search — Deborah (swap when hers lands)
+          FacilitiesScreen(),      // SOS   — Elie
+          FacilitiesScreen(),      // Profile — Elie
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) =&gt; setState(() =&gt; _index = i),
+        destinations: [
+          for (final t in _tabs)
+            NavigationDestination(
+              icon: Icon(t.icon),
+              selectedIcon: Icon(t.activeIcon),
+              label: t.label,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Tab {
+  final String label;
+  final IconData icon;
+  final IconData activeIcon;
+  const _Tab(this.label, this.icon, this.activeIcon);
+}
+</code></pre>
+<p><code>setState</code> here is fine — it's local widget state for a tab index, not app state<br />
+management. The rubric's ban targets using <code>setState</code> <strong>as your state management<br />
+approach</strong>. Note that in the report so a reviewer doesn't misread it.</p>
+<h3>4. Commit and push</h3>
+<pre><code class="language-bash">git add -A
+git commit -m &quot;feat(shell): add MediMatch display name and shared bottom-nav shell&quot;
+git push origin dev
+git checkout main &amp;&amp; git merge dev --ff-only &amp;&amp; git push origin main &amp;&amp; git checkout dev
+</code></pre>
+<h3>5. Send these two messages</h3>
+<blockquote>
+<p><strong>Igihozo</strong> — Firebase project tonight please, or Thursday is gone. Package<br />
+<code>rw.alu.pharma_finder</code>, SHA-1 <code>CC:38:90:76:13:78:7A:D5:17:97:4C:14:57:75:CE:DE:56:60:FE:64</code>.<br />
+Both providers: Email/Password + Google. Heads-up: <code>google_sign_in</code> is <strong>v7</strong>,<br />
+a breaking redesign — singleton, <code>initialize()</code> first. Read its migration guide.</p>
+<p><strong>Team</strong> — Designs are in <code>Assignments/MediMatch/</code> (8 screens). App is<br />
+<strong>MediMatch</strong>, not pharma_finder — display name fixed, package ID unchanged on<br />
+purpose. Theme tokens are in <code>MediMatch-5-Day-Plan.md</code> §3 — use them, don't<br />
+hardcode colours. Bottom-nav shell is pushed; pull <code>dev</code> before you build.</p>
+</blockquote>
+<hr />
+<h2>THURSDAY 19 — your lane</h2>
+<p>You build three screens. All of them are lighter than Home/Search/SOS, which is<br />
+why they're yours — you also carry integration and the report.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Screen</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Welcome Onboarding</strong></td>
+<td><code>features/onboarding/presentation/screens/welcome_screen.dart</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Select Insurance</strong></td>
+<td><code>features/insurance/presentation/screens/select_insurance_screen.dart</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Location Permission</strong></td>
+<td><code>features/location/presentation/screens/location_permission_screen.dart</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Onboarding flow:</strong> Welcome → Select Insurance → Location Permission → AppShell.<br />
+Each screen has "Skip" in the header per the designs. Insurance selection writes<br />
+<code>user_insurance</code> to Firestore — that's your <strong>Create/Update</strong> CRUD demo.</p>
+<p><strong>Also Thursday:</strong> review Igihozo's auth PR. Reject if <code>flutter analyze</code> is not<br />
+zero or if there's a hardcoded colour.</p>
+<hr />
+<h2>FRIDAY 20 — integrate, then freeze</h2>
+<ul>
+<li>☐ Wire Select Insurance → Firestore (CRUD create/update)</li>
+<li>☐ Wire favourites: create/delete on Home (Deborah's screen, your Cubit)</li>
+<li>☐ Route the bottom nav to the real screens as Deborah's and Elie's land</li>
+<li>☐ Review every PR — this is the day <code>setState</code>-as-state-management and<br />
+<code>lib/</code>-root files sneak in</li>
+<li>☐ <strong>22:00: call the freeze in the group chat.</strong> Anything unfinished →<br />
+      Known Limitations</li>
+</ul>
+<p><strong>Freeze message:</strong></p>
+<blockquote>
+<p>Freeze is now. No new features, no new screens. From here: bugs, tests, docs,<br />
+video. If something isn't working, say so tonight — not Sunday.</p>
+</blockquote>
+<hr />
+<h2>SATURDAY 21 — report and video</h2>
+<h3>Report — the seven required sections</h3>
+<p>Filename <strong><code>Group#_Final_Project_Submission.pdf</code></strong>. Body <strong>Times New Roman 12pt</strong>,<br />
+headings <strong>14pt</strong>.</p>
+<ol>
+<li>Project overview and implemented functionalities</li>
+<li>Link to the accessible GitHub repository</li>
+<li>Setup instructions for building and running</li>
+<li>ERD and database architecture ← David</li>
+<li>Firebase security rules and how they protect user data ← Igihozo</li>
+<li>Testing performed and results ← Elie</li>
+<li>Known Limitations and Future Work</li>
+</ol>
+<p><strong>Known Limitations must include:</strong> facility records are seeded demo data, not<br />
+live operational data; map is an illustrated card, not live navigation; and<br />
+whatever the freeze cut.</p>
+<h3>Video — 10:00 to 15:00</h3>
+<ul>
+<li>☐ Each person records their own 2–3 min segment</li>
+<li>☐ <strong>No team introductions</strong> — straight into the app</li>
+<li>☐ Phone visible, device frame in shot</li>
+<li>☐ CRUD as split screen: app left, Firestore console right</li>
+<li>☐ Under 10 minutes is a failure — re-record</li>
+</ul>
+<p><strong>Your segment:</strong> architecture, Cubit rationale, ERD ↔ Firestore, then the<br />
+insurance-selection CRUD.</p>
+<hr />
+<h2>SUNDAY 22 — submit</h2>
+<ul>
+<li>☐ PDF filename exact</li>
+<li>☐ Contribution tracker complete</li>
+<li>☐ Repo + video open in a <strong>private window, logged out</strong></li>
+<li>☐ Submitted Sunday evening</li>
+</ul>
+<hr />
+<h2>Your handoffs and your waits</h2>
+<p><strong>You hand over → they start:</strong> Firebase project (Igihozo builds auth) · theme<br />
+tokens (Deborah and Elie style consistently) · bottom-nav shell (all screens<br />
+mount) · Freestore wired (Deborah's real data).</p>
+<p><strong>You wait on → your work stalls:</strong><br />
+- <strong>Igihozo's Firebase project tonight</strong> — no project means no auth Thursday,<br />
+  and no auth means the video can't show the required auth row<br />
+- <strong>David's ERD by Thursday</strong> — without it, your report's §4 is empty and the<br />
+  brief's "ERD before implementation" requirement is unprovable<br />
+- <strong>David's seed data by Thursday</strong> — without it, Home shows empty states in the<br />
+  demo video</p>
+<p>Chase these on the day, not at the end.</p>
+<hr />
+<h2>Final gate — is it actually done?</h2>
+<ul>
+<li>☐ App runs on the <strong>TECNO</strong>, shown in the video</li>
+<li>☐ Display name reads <strong>MediMatch</strong></li>
+<li>☐ Both auth methods work and are filmed</li>
+<li>☐ CRUD filmed with the Firestore console visible</li>
+<li>☐ ERD committed with a date, matches the collections</li>
+<li>☐ Rules committed to the repo; a denial screenshotted</li>
+<li>☐ <code>flutter analyze</code> → <strong>"No issues found!"</strong></li>
+<li>☐ At least one widget and one unit test passing</li>
+<li>☐ Report: 7 sections, TNR 12pt / 14pt, exact filename</li>
+<li>☐ Video 10–15 min, all five appear, no introductions</li>
+<li>☐ Contribution tracker completed and attached</li>
+<li>☐ Repo and video verified accessible in a private window</li>
+</ul>
+<hr />
+<h2>The three things that decide this</h2>
+<ol>
+<li><strong>Igihozo's Firebase project tonight.</strong> Everything downstream waits on it.</li>
+<li><strong>Friday 22:00 freeze, enforced.</strong> Five days cannot absorb scope creep.</li>
+<li><strong>Sunday submission.</strong> Monday is buffer. In Part 1 the final hours is exactly<br />
+   where the competitor analysis was lost.</li>
+</ol>
+</body></html>

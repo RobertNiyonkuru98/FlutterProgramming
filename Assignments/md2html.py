@@ -4,7 +4,7 @@ import os, re, html
 import markdown
 
 SRC = r"C:\Users\Richter Richard NAHO\TonyRobert98\FlutterProgramming\Assignments"
-DOCS = ["Team-Tasks-Round1.md", "Phase-Playbook.md", "Part1-RUBRIC-CHECKLIST.md", "Round2-FreeNow-Assignments.md", "Roberts-Writing-Pack.md", "NOW-Sunday-Sprint.md", "SOLO-Mode-Plan.md", "Team-Sprint-Final.md", "Empathy-Maps-REAL.md"]
+DOCS = ["Team-Tasks-Round1.md", "Phase-Playbook.md", "Part1-RUBRIC-CHECKLIST.md", "Round2-FreeNow-Assignments.md", "Roberts-Writing-Pack.md", "NOW-Sunday-Sprint.md", "SOLO-Mode-Plan.md", "Team-Sprint-Final.md", "Empathy-Maps-REAL.md", "Personas.md", "Final-Project-Master-Plan.md", "Final-Project-REQUIREMENTS-CHECKLIST.md", "Final-Project-Assignments.md", "Roberts-Unblocking-Runbook.md", "MediMatch-5-Day-Plan.md", "Roberts-5-Day-Runbook.md", "Final-Report-DRAFT.md"]
 
 CSS = """
 :root{

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCare — Build Workout (live status)</title>
+<style>
+:root{
+  --ink:#0E1A1F; --muted:#6B7C84; --line:#DDE6E9; --soft:#F5F7F8;
+  --brand:#2A5C6B; --brand-soft:#E4EEF1; --accent:#C75B39; --accent-soft:#FBE9E2;
+  --green:#0F7A3D; --green-soft:#E4F5EA; --red:#B3392E; --red-soft:#FBE8E5;
+}
+*{box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); line-height:1.66; max-width:940px; margin:0 auto;
+  padding:56px 44px 100px; background:#fff; font-size:15.5px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1{font-size:2.1em; line-height:1.18; margin:0 0 .1em; letter-spacing:-.025em; color:var(--brand)}
+h1+h2{border:0; margin-top:.35em; color:var(--muted); font-weight:600; font-size:1.02em; padding:0}
+h1+h2+h3{border:0;margin-top:.7em}
+h2{font-size:1.38em; margin:2.4em 0 .7em; padding-top:.6em;
+   border-top:2px solid var(--line); letter-spacing:-.012em; color:var(--brand)}
+h3{font-size:1.1em; margin:1.9em 0 .5em; color:#16323A}
+h3:first-of-type{margin-top:1.1em}
+p{margin:.72em 0}
+a{color:var(--brand); word-break:break-word}
+strong{color:#0d0b17}
+hr{border:0;border-top:1px solid var(--line);margin:2.3em 0}
+hr+h2{border-top:0; margin-top:1.3em}
+ul,ol{margin:.6em 0 .9em; padding-left:1.35em}
+li{margin:.32em 0}
+table{border-collapse:collapse; width:100%; margin:1.15em 0 1.6em; font-size:.91em}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:650; font-size:.94em; color:#16323A}
+tbody tr:nth-child(even){background:#fbfaff}
+blockquote{margin:1.4em 0; padding:14px 20px; border-left:4px solid var(--brand);
+  background:var(--brand-soft); border-radius:0 8px 8px 0}
+blockquote p{margin:.35em 0}
+code{background:#E9F0F2; padding:2px 6px; border-radius:4px; font-size:.87em;
+  font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace; color:#16323A}
+pre{background:#12252B; border:0; border-left:4px solid var(--accent); border-radius:8px;
+  padding:16px 18px; overflow-x:auto; margin:1.1em 0}
+pre code{background:none; padding:0; font-size:.845em; line-height:1.6; color:#E7EFF2}
+.meta{background:var(--brand-soft); border:1px solid #CFDDE2; border-left:4px solid var(--brand);
+  border-radius:0 8px 8px 0; padding:14px 18px; margin:1.4em 0 1.8em; font-size:.93em; color:#16323A}
+.footer{margin-top:3em; padding-top:1em; border-top:1px solid var(--line);
+  color:var(--muted); font-size:.85em; text-align:center}
+@page{size:A4; margin:15mm 13mm}
+@media print{
+  body{padding:0; max-width:none; font-size:10.2pt; line-height:1.48}
+  h2{page-break-after:avoid} h3{page-break-after:avoid}
+  table,blockquote,pre{page-break-inside:avoid}
+  pre{background:#f6f4fe; border-left:4px solid var(--accent)}
+  pre code{color:#1b1740}
+  a{color:var(--ink); text-decoration:none}
+}
+</style>
+</head><body>
+<h1>CampusCare — Build Workout (live status)</h1>
+<h3>Updated Saturday 07 November, 13:15. Deadline Saturday 07 November, 23:59.</h3>
+<div class="meta">
+<b>Time remaining:</b>&nbsp; ~10h 45m.<br>
+<b>Your folder:</b>&nbsp; <code>C:\Users\Richter Richard NAHO\TonyRobert98\CampusCare\campus_incident</code><br>
+<b>Done so far:</b>&nbsp; Firebase connected · Firestore database created · <b>security rules deployed and live</b> · Cloudinary configured · palette applied · <code>flutter analyze</code> clean · 22/22 tests
+</div>
+
+<hr />
+<h2>⚠️ Where you are, right now</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong> · Firebase project + Auth + Firestore + rules</td>
+<td>✅ <strong>done</strong> — rules compiled and released to <code>cloud.firestore</code></td>
+</tr>
+<tr>
+<td><strong>1</strong> · Cloudinary preset</td>
+<td>✅ configured</td>
+</tr>
+<tr>
+<td><strong>2</strong> · Vertical slice</td>
+<td><strong>← you are here</strong></td>
+</tr>
+<tr>
+<td><strong>3</strong> · Demo video</td>
+<td>not started</td>
+</tr>
+<tr>
+<td><strong>4</strong> · Technical report</td>
+<td>not started</td>
+</tr>
+<tr>
+<td><strong>5</strong> · Submit</td>
+<td>not started</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One verification pass stands between you and a working app.</strong> Do it in this order:</p>
+<ol>
+<li><strong>Sign out and sign in again</strong> with the account you already created. Its profile write failed the first time because the database did not exist yet; <code>AuthService._loadProfile</code> self-heals and re-creates the profile on the next sign-in.</li>
+<li>Firestore → <code>users</code> → a document with <code>role: "student"</code> should now exist. <strong>Do not create a second account.</strong></li>
+<li>Submit a report <strong>with a photo</strong> → <code>photoUrls</code> should hold a <code>cloudinary.com</code> URL.</li>
+<li>Register the staff account → Firestore → set <code>role: "staff"</code> and <code>department</code> → <strong>sign out, sign in</strong> (the role is read at sign-in).</li>
+<li>Staff Queue → move the report to <strong>In Progress</strong> → timeline should now hold 2 entries.</li>
+<li><strong>Rules Playground</strong> → student uid + <code>{"status":"resolved"}</code> → <strong>Denied</strong>; staff uid → <strong>Allowed</strong>. Record it.</li>
+</ol>
+<p>When 1–6 pass, stop reading and go to Phase 3. <strong>The video cannot wait; the report can.</strong></p>
+<hr />
+<h2>Changed since the first version of this doc</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Storage is Cloudinary, not Firebase</strong></td>
+<td>Firebase Storage needs the paid Blaze plan. Instructor permitted an alternative; swapped behind <code>StorageService</code> — one class + one config file.</td>
+</tr>
+<tr>
+<td><strong>No billing needed anywhere</strong></td>
+<td>Auth, Firestore and Cloudinary are all free tier.</td>
+</tr>
+<tr>
+<td><strong>Palette replaced</strong></td>
+<td>The original violet tracked your sample screens too closely. Now <strong>Petrol &amp; Terracotta</strong> (<code>#2A5C6B</code> / <code>#C75B39</code>), deliberately outside the red/amber/green status scale so brand never reads as status.</td>
+</tr>
+<tr>
+<td><strong><code>firebase.json</code> rules path fixed</strong></td>
+<td>It pointed at <code>firestore.rules</code> in the project root; the file lives at <code>firebase/firestore.rules</code>. Fixed, deployed, verified.</td>
+</tr>
+<tr>
+<td><strong>Stray <code>flutter_build/</code> removed</strong></td>
+<td>Was making <code>flutter analyze</code> lint a generated file. Excludes added so it cannot recur.</td>
+</tr>
+</tbody>
+</table>
+<h3>If something is still on fire</h3>
+<p>The account question, answered: <strong>Authentication → Users</strong> holds the login account; <strong>Firestore → <code>users</code></strong> holds the profile document. If the profile is missing, do not re-register — sign in again and the app writes it.</p>
+<hr />
+<h2>The order matters: video BEFORE report</h2>
+<p>The previous plan had the report on Friday morning and the video after. That was wrong for this situation, and here is why:</p>
+<ul>
+<li>The <strong>video</strong> needs a working app, a functioning emulator, and energy. If anything fails, it is the hardest thing to recover at 11pm.</li>
+<li>The <strong>report</strong> is text. It can be written while exhausted, in a quiet hour, with no dependencies on the app at all.</li>
+<li>Missing video = <strong>not graded</strong>. A rushed report = a few lost marks. Those are not equal risks.</li>
+</ul>
+<p>So: prove the app → <strong>record the video while it is fresh</strong> → then write the report.</p>
+<hr />
+<h2>⏱️ Saturday, hour by hour</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Phase</th>
+<th>Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13:15–14:00</td>
+<td><strong>2</strong></td>
+<td>The six-step verification pass above</td>
+</tr>
+<tr>
+<td>14:00–14:30</td>
+<td><strong>2b</strong></td>
+<td>Screenshots — all ten, in one pass</td>
+</tr>
+<tr>
+<td>14:30–16:30</td>
+<td><strong>3</strong></td>
+<td><strong>Record the 7–10 min video</strong></td>
+</tr>
+<tr>
+<td>16:30–17:15</td>
+<td>break</td>
+<td>Eat properly. You write better after.</td>
+</tr>
+<tr>
+<td>17:15–20:30</td>
+<td><strong>4</strong></td>
+<td>Technical report</td>
+</tr>
+<tr>
+<td>20:30–21:15</td>
+<td><strong>4b</strong></td>
+<td>PDF export, naming, links</td>
+</tr>
+<tr>
+<td>21:15–21:45</td>
+<td><strong>5</strong></td>
+<td>Final checklist + submit</td>
+</tr>
+<tr>
+<td>21:45–23:59</td>
+<td>buffer</td>
+<td>Genuine emergencies only</td>
+</tr>
+</tbody>
+</table>
+<p>Submitting at 21:45 leaves two hours of safety net. Do not aim for 23:59.</p>
+<hr />
+<h1>PHASE 0 — Firebase (60 min)</h1>
+<h3>0.1 Create the project</h3>
+<p>console.firebase.google.com → <strong>Add project</strong> → name <code>campuscare</code> → <strong>turn Google Analytics off</strong> (faster, not needed).</p>
+<p>Write down the project ID (e.g. <code>campuscare-4f2a1</code>).</p>
+<h3>0.2 Register the Android app</h3>
+<p><strong>Add app → Android</strong><br />
+- Package name: <code>com.campuscare.campus_incident</code> ← must match exactly<br />
+- Nickname: <code>CampusCare</code><br />
+- SHA-1: <strong>skip</strong>. Email/password does not need it. Do <strong>not</strong> add Google Sign-In today.</p>
+<h3>0.3 Enable Email/Password</h3>
+<p><strong>Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save.</strong></p>
+<h3>0.4 Create Firestore</h3>
+<p><strong>Build → Firestore Database → Create database</strong><br />
+- Location: nearest (e.g. <code>eur3</code>). Permanent, but irrelevant to grading.<br />
+- Mode: <strong>production mode</strong> (you deploy real rules next).</p>
+<p><strong>Do NOT open Storage.</strong> You are not using it.</p>
+<h3>0.5 Install CLIs and configure</h3>
+<pre><code class="language-bash">npm install -g firebase-tools
+firebase login
+dart pub global activate flutterfire_cli
+</code></pre>
+<pre><code class="language-bash">cd &quot;/c/Users/Richter Richard NAHO/TonyRobert98/CampusCare/campus_incident&quot;
+flutterfire configure --project=&lt;your-project-id&gt;
+</code></pre>
+<p>Select <strong>Android only</strong> when asked.</p>
+<p><strong>Verify — this must print <code>0</code>:</strong></p>
+<pre><code class="language-bash">grep -c REPLACE_WITH_FLUTTERFIRE_CONFIGURE lib/firebase_options.dart
+</code></pre>
+<p>Anything else means the file was not replaced.</p>
+<h3>0.6 Deploy the rules</h3>
+<pre><code class="language-bash">firebase deploy --project &lt;your-project-id&gt; --only firestore:rules
+</code></pre>
+<p>Expect <code>✔ Deploy complete!</code>.</p>
+<blockquote>
+<p><code>firebase/storage.rules</code> is still in the repo on purpose — it documents the design if Storage were available. It is no longer referenced by <code>firebase.json</code>, so do not try to deploy it.</p>
+</blockquote>
+<h3>0.7 ⛔ GATE A</h3>
+<pre><code class="language-bash">flutter emulators --launch &lt;your_emulator_id&gt;
+flutter run
+</code></pre>
+<p><strong>Pass:</strong> the CampusCare <strong>login screen</strong> on the emulator — not the "not configured" screen.</p>
+<hr />
+<h1>PHASE 1 — Cloudinary (20 min)</h1>
+<h3>1.1 Account</h3>
+<p>Sign up at <strong>cloudinary.com</strong> (free). No card.</p>
+<h3>1.2 Create an UNSIGNED upload preset</h3>
+<p><strong>Settings (gear) → Upload → Upload presets → Add upload preset</strong></p>
+<ul>
+<li><strong>Signing Mode: Unsigned</strong> ← the single most important setting. Signed presets will return HTTP 401 from the app.</li>
+<li>Preset name: <code>campuscare_unsigned</code></li>
+<li>Folder: <code>campuscare</code></li>
+<li>(Optional) Incoming transformation: limit to <code>w_1280,c_limit</code> and format jpg</li>
+<li>Save</li>
+</ul>
+<h3>1.3 Paste the two values</h3>
+<p>Open <code>lib/core/cloud_config.dart</code> and replace:</p>
+<pre><code class="language-dart">static const String cloudName = 'REPLACE_WITH_CLOUD_NAME';     // dashboard home page
+static const String uploadPreset = 'REPLACE_WITH_UNSIGNED_PRESET';  // campuscare_unsigned
+</code></pre>
+<p><code>cloudName</code> is on the Cloudinary dashboard home, e.g. <code>dxyz1234</code>.</p>
+<h3>1.4 ⛔ GATE B</h3>
+<pre><code class="language-bash">flutter run
+</code></pre>
+<p>Go to <strong>Report an Issue → Add → Choose from gallery → Submit</strong>. If the submit succeeds and a photo appears on the report, Cloudinary is working.</p>
+<p>If it says <em>"Photo storage is not configured"</em>, the constants were not replaced. If it says <em>HTTP 401</em>, the preset is Signed, not Unsigned.</p>
+<hr />
+<h1>PHASE 2 — Prove it, and capture everything (55 min)</h1>
+<p>Do this in one pass, <strong>and take the screenshots as you go</strong> — you will need them for the report and you do not want to set all this up twice.</p>
+<h3>2.1 Student account</h3>
+<p>Register: <code>Amina Hassan</code>, <code>BSCS-2026-014</code>, <code>amina@campus.edu</code>, <code>Campus12345</code>.</p>
+<p><strong>First</strong> deliberately submit with a mismatched password to see the validation error — screenshot it (you need that image), then fix and register.</p>
+<h3>2.2 Submit a report</h3>
+<p>Category <strong>Water</strong> · Title <code>Water shortage in Block B</code> · Description <code>There has been no water supply on the second floor since this morning. Students cannot wash or refill bottles.</code> · Location <code>Block B - Room 204</code> · one photo from the gallery.</p>
+<p>Verify in Firestore → <code>reports</code>: <code>status: "submitted"</code>, <code>category: "water"</code>, <code>photoUrls</code> holds a <strong>cloudinary.com</strong> URL, <code>timeline</code> has 1 entry.</p>
+<h3>2.3 Staff account</h3>
+<p>Sign out → register <code>Daniel Okoro</code>, <code>staff@campus.edu</code>, <code>Campus12345</code>.<br />
+In Firestore → <code>users</code> → that uid: <code>role = "staff"</code>, <code>department = "Facilities"</code>.<br />
+<strong>Sign out and back in</strong> (the role is read at sign-in).</p>
+<h3>2.4 Staff update</h3>
+<p>Staff Queue → open the report → <strong>Update Status → In Progress</strong> → note <code>Facilities team dispatched. Plumber on site.</code> → Update Report.</p>
+<p>Verify the chip is blue, <code>timeline</code> has <strong>2</strong> entries, <code>staffNotes</code> is set.</p>
+<h3>2.5 ⛔ GATE C — the access-control proof</h3>
+<p><strong>Do not use the Firestore data editor.</strong> It runs with admin privileges and <strong>bypasses rules</strong>, so a student edit there would succeed and prove nothing.</p>
+<p>Use <strong>Firestore → Rules → Rules Playground</strong>:</p>
+<ol>
+<li>Location <code>reports/&lt;real report id&gt;</code>, operation <strong>update</strong></li>
+<li>Authenticated, UID = <strong>Amina's uid</strong>, payload <code>{"status": "resolved"}</code> → <strong>Denied</strong> ✔</li>
+<li>UID = <strong>staff uid</strong> → <strong>Allowed</strong> ✔</li>
+</ol>
+<p><strong>Screen-record this now</strong> — it is 30 seconds of your video, and the most convincing thing in it.</p>
+<h3>2.6 Screenshot list (capture in this same session)</h3>
+<ol>
+<li>Login screen</li>
+<li>Register with the password-mismatch error</li>
+<li>Report form: category selected, photo attached</li>
+<li>Home dashboard with stat cards</li>
+<li>My Reports with a status filter active</li>
+<li>Incident details with the 2-entry timeline</li>
+<li>Staff queue</li>
+<li>Rules Playground showing <strong>Denied</strong></li>
+<li>Firestore <code>reports</code> document (your schema)</li>
+<li>Terminal: <code>flutter test</code> → "All tests passed!"</li>
+</ol>
+<hr />
+<h1>PHASE 3 — Record the video (90 min). Do this before the report.</h1>
+<p>7–10 minutes. <strong>Have both accounts and the In Progress report ready before you hit record.</strong> Never create accounts on camera.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Show</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:40</td>
+<td>Login screen</td>
+<td>The problem, what CampusCare does</td>
+</tr>
+<tr>
+<td>0:40–1:40</td>
+<td><code>lib/</code> tree in your IDE</td>
+<td>Three layers, one-direction rule, Cubit not <code>setState</code></td>
+</tr>
+<tr>
+<td>1:40–2:40</td>
+<td>Register, show a validation error first</td>
+<td>Firebase Auth, validation, friendly errors</td>
+</tr>
+<tr>
+<td>2:40–3:50</td>
+<td>Submit report with photo</td>
+<td>Category-first form, compression, <strong>Cloudinary upload</strong></td>
+</tr>
+<tr>
+<td>3:50–4:50</td>
+<td>My Reports: search + filter</td>
+<td>One query, client-side filtering</td>
+</tr>
+<tr>
+<td>4:50–5:30</td>
+<td>Details + timeline</td>
+<td>The audit trail</td>
+</tr>
+<tr>
+<td>5:30–6:30</td>
+<td>Sign in as staff → Queue → update status</td>
+<td>The role workflow</td>
+</tr>
+<tr>
+<td>6:30–7:20</td>
+<td><strong>Rules Playground denied/allowed</strong></td>
+<td>Rules, not the UI, enforce this</td>
+</tr>
+<tr>
+<td>7:20–8:20</td>
+<td>Firestore console</td>
+<td>The data structure</td>
+</tr>
+<tr>
+<td>8:20–9:10</td>
+<td><code>flutter test</code> output</td>
+<td>What the 22 tests cover</td>
+</tr>
+<tr>
+<td>9:10–10:00</td>
+<td>Camera (or a freeze frame)</td>
+<td>Challenges + lessons</td>
+</tr>
+</tbody>
+</table>
+<p>Record the <strong>emulator window</strong>. Test your mic on a 10-second clip before the real take. Upload to YouTube as <strong>unlisted</strong> (or Drive with link-sharing ON) and confirm the link opens in a private browser window.</p>
+<hr />
+<h1>PHASE 4 — Technical report (3 h)</h1>
+<p>Nine sections, in this order. Page budget ~6–8 pages plus figures.</p>
+<table>
+<thead>
+<tr>
+<th>§</th>
+<th>Section</th>
+<th>Budget</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Introduction</td>
+<td>½ p</td>
+<td>The campus reporting problem; 2–3 IEEE citations</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Application architecture</td>
+<td>1 p</td>
+<td>Three layers, one-direction rule; <strong>Figure 1: architecture diagram</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Firebase data structure</td>
+<td>1 p</td>
+<td><code>users</code> + <code>reports</code>, denormalised <code>submittedBy</code>, array vs subcollection; <strong>Figure 2: schema</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>State management</td>
+<td>¾ p</td>
+<td>Three cubits, sealed states, why not <code>setState</code>, why not Provider</td>
+</tr>
+<tr>
+<td>5</td>
+<td>User roles &amp; access control</td>
+<td>1 p</td>
+<td>The rules, the three proofs, <strong>console bypasses rules</strong>, custom-claims trade-off; <strong>Figure 3: rules excerpt</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>UI/UX decisions</td>
+<td>¾ p</td>
+<td>Category-first capture, RAG status colours, empty/loading/error states</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Testing strategy</td>
+<td>¾ p</td>
+<td>The three test files and what each covers; <code>flutter test</code> screenshot</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Challenges encountered</td>
+<td>¾ p</td>
+<td><strong>Storage/Blaze → Cloudinary</strong> (see below), plugin-registrant analyze noise, role-on-first-login</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Lessons learned</td>
+<td>½ p</td>
+<td>Two specific things</td>
+</tr>
+<tr>
+<td>—</td>
+<td>References</td>
+<td>—</td>
+<td>IEEE, alphabetical</td>
+</tr>
+</tbody>
+</table>
+<h3>The storage substitution — write it up properly, it's worth marks</h3>
+<p>Do not hide it. Frame it as an engineering decision:</p>
+<blockquote>
+<p>Firebase Storage now requires the paid Blaze plan for new projects, which was not available for this coursework. With the instructor's approval, incident photographs are hosted on Cloudinary instead. The application architecture is unchanged: the report form uploads an image, receives a public HTTPS URL, and stores that URL in the <code>photoUrls</code> array of the Firestore document. Because storage was placed behind a <code>StorageService</code> abstraction from the start, the substitution required changes to exactly one class and one configuration file; no screen, Cubit, model or Firestore query was touched. Uploads use a Cloudinary <strong>unsigned upload preset</strong>, which is designed for client-side use and therefore keeps the API secret out of the application binary. The original <code>firebase/storage.rules</code> is retained in the repository to document the intended rules had Storage been enabled.</p>
+</blockquote>
+<p>That paragraph is a stronger answer than "we used Firebase Storage" would have been, because it shows you understand abstraction boundaries and provider trade-offs.</p>
+<hr />
+<h1>PHASE 5 — Submit (30 min)</h1>
+<ul>
+<li>☐ <code>flutter analyze</code> clean → screenshot</li>
+<li>☐ <code>flutter test</code> green → screenshot</li>
+<li>☐ Report exported to <strong>PDF</strong> — a Google Docs link is <strong>explicitly not graded</strong></li>
+<li>☐ Filename <code>RobertNiyonkuru_Assignment2.pdf</code></li>
+<li>☐ Video link set to unlisted/anyone-with-link, tested in a private window</li>
+<li>☐ GitHub repo <strong>public</strong>, link inside the PDF</li>
+<li>☐ <code>firebase/firestore.rules</code> visible in the repo</li>
+<li>☐ Submitted by <strong>18:00</strong>, not 23:58</li>
+</ul>
+<p>Push first:</p>
+<pre><code class="language-bash">cd &quot;/c/Users/Richter Richard NAHO/TonyRobert98/CampusCare/campus_incident&quot;
+git add -A
+git commit -m &quot;feat(storage): replace Firebase Storage with Cloudinary behind StorageService&quot;
+git commit --allow-empty -m &quot;chore: verify analyze, tests and Android build&quot;
+gh repo create campus-incident --public --source=. --remote=origin --push
+</code></pre>
+<hr />
+<h2>If you run out of time — the priority ladder</h2>
+<p>Submit in this order of importance. Each line is worth more than everything below it.</p>
+<ol>
+<li><strong>A working app that runs on the emulator</strong> (without it, nothing else counts)</li>
+<li><strong>A demo video</strong> (missing = not graded)</li>
+<li><strong>A PDF report</strong> (missing = not graded)</li>
+<li>A public GitHub repo with the code</li>
+<li>The Rules Playground proof</li>
+<li>Screenshots in the report</li>
+<li>Polished UI</li>
+</ol>
+<p><strong>Cut without hesitation:</strong> Figma polish, notification/about rows, Google Sign-In, dark mode, animations.</p>
+<hr />
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOT_FOUND: The database (default) does not exist</code></td>
+<td>Firestore database never created — a Firebase project is not the same thing as a database</td>
+<td>Console → Build → Firestore Database → Create database → production mode</td>
+</tr>
+<tr>
+<td><code>NETWORK_ERROR</code>: <code>Error reading rules file firestore.rules</code></td>
+<td><code>firebase.json</code> rules path is relative to the project root, but the file is in <code>firebase/</code></td>
+<td><code>"rules": "firebase/firestore.rules"</code> (note: <code>flutterfire configure</code> rewrites <code>firebase.json</code> — re-check this after running it)</td>
+</tr>
+<tr>
+<td>Account exists but no <code>users</code> document</td>
+<td>The profile write happened before the database existed</td>
+<td>sign out and sign in again — <code>_loadProfile</code> self-heals. Do not register a second account</td>
+</tr>
+<tr>
+<td>"Firebase is not configured yet"</td>
+<td>placeholders still in <code>firebase_options.dart</code></td>
+<td>re-run <code>flutterfire configure</code> (§0.5)</td>
+</tr>
+<tr>
+<td><code>permission-denied</code> on any read</td>
+<td>rules not deployed, or not signed in</td>
+<td><code>firebase deploy --only firestore:rules</code></td>
+</tr>
+<tr>
+<td>"Photo storage is not configured"</td>
+<td><code>cloud_config.dart</code> constants untouched</td>
+<td>paste cloud name + preset (§1.3)</td>
+</tr>
+<tr>
+<td>Upload returns <strong>HTTP 401</strong></td>
+<td>preset is <strong>Signed</strong>, not Unsigned</td>
+<td>edit the preset in Cloudinary → Signing Mode: Unsigned</td>
+</tr>
+<tr>
+<td>Upload returns <strong>HTTP 400</strong></td>
+<td>preset name typo, or preset deleted</td>
+<td>re-copy the exact preset name</td>
+</tr>
+<tr>
+<td>Upload hangs / times out</td>
+<td>emulator has no internet</td>
+<td>cold-boot the emulator; confirm it opens a web page</td>
+</tr>
+<tr>
+<td>Image shows a broken icon after upload</td>
+<td><code>photoUrls</code> empty</td>
+<td>check Firestore doc; re-submit</td>
+</tr>
+<tr>
+<td>Staff queue says "Staff access only"</td>
+<td><code>role</code> not <code>"staff"</code>, or not re-signed-in</td>
+<td>set role, sign out, sign in</td>
+</tr>
+<tr>
+<td><code>flutter analyze</code> shows issues in <code>dart_plugin_registrant.dart</code></td>
+<td>a stray generated folder</td>
+<td>we now exclude <code>flutter_build/**</code>, <code>build/**</code>, <code>.dart_tool/**</code> — if it returns, delete any top-level <code>flutter_build/</code></td>
+</tr>
+<tr>
+<td>Console edit of <code>status</code> succeeded as a student</td>
+<td>expected — console bypasses rules</td>
+<td>use the Rules Playground (§2.5)</td>
+</tr>
+</tbody>
+</table>
+<div class="footer">
+<b>CampusCare</b> · Build Workout · live · updated 07 November 2026, 13:15
+</div>
+</body></html>
